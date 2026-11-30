@@ -62,7 +62,7 @@
       heroBadge: '임베디드 · 앱 · 데스크톱 소프트웨어',
       heroTitleLine1: '현장의 하드웨어와',
       heroTitleLine2: '실용적인 소프트웨어를 잇습니다',
-      heroLead: 'STM32 펌웨어부터 Flutter Android 앱, Python 데스크톱 유틸리티 및 MCP 개발 도구까지. 현업과 일상에서 바로 쓰이는 단단하고 직관적인 소프트웨어를 설계하고 구현합니다.',
+      heroLead: 'STM32 펌웨어부터 Flutter Android·iOS 앱, Python 데스크톱 유틸리티 및 MCP 개발 도구까지. 현업과 일상에서 바로 쓰이는 단단하고 직관적인 소프트웨어를 설계하고 구현합니다.',
       heroCtaProjects: '프로젝트 살펴보기',
       heroCtaContact: '문의하기',
       avatarAlt: 'BlessingQ 프로필 사진',
@@ -95,7 +95,7 @@
       aboutCard3List: [
         'YModem·ST-LINK·AVR 펌웨어 쓰기와 Modbus RTU 도구 Google Play 출시',
         '100% 온디바이스 PDF 편집·전자서명·마스킹 모바일 앱 개발',
-        '연차 계산·같이 쉬는 날 공유 앱 연차메이트 (출시 준비 중)',
+        '연차 계산·같이 쉬는 날 공유 앱 연차메이트 Google Play·App Store 출시',
         'Windows · macOS · Linux 지원 PyQt6 데스크톱 유틸리티',
         'C/C++ 소스 UTF-8 변환 및 프레임 뷰어 유틸리티 배포'
       ],
@@ -123,7 +123,7 @@
       linkPrivacy: '개인정보처리방침',
       enlargePrefix: '크게 보기: ',
 
-      proj2Kicker: 'Google Play · 모바일 PDF 앱',
+      proj2Kicker: 'Google Play · App Store · 모바일 PDF 앱',
       proj2Title: '루페PDF (LoupePDF)',
       proj2Desc: '모든 PDF·이미지 작업을 외부 서버 전송 없이 100% 기기 안에서 처리하는 올인원 문서·보안 도구입니다. 좁은 계약서 서명 칸도 2.5배 돋보기로 정확히 맞추고, 신분증 사본은 워터마크와 마스킹으로 안전하게 제출합니다. 오프라인(비행기 모드)에서도 작동합니다.',
       proj2Points: [
@@ -135,7 +135,7 @@
       ],
       lpGalleryAria: '루페PDF 스크린샷',
 
-      proj6Kicker: 'Android · 출시 준비 중',
+      proj6Kicker: 'Google Play · App Store · 연차 관리 앱',
       proj6Title: '연차메이트 (DayOff Mate)',
       proj6Pill1: '남은 연차 · 소멸일',
       proj6Pill2: '연휴 추천',
@@ -144,6 +144,18 @@
       proj6Tag1: '근로기준법 연차 계산',
       proj6Tag2: '위젯 · 알림',
       linkDayoffInfo: '앱 소개',
+      proj6Points: [
+        ['남은 연차 · 소멸일', '입사일·회계연도 기준과 입사 첫해 월차까지 계산하고, 계산 근거를 펼쳐 보기'],
+        ['쉽게 기록', '연차·반차·반반차·시간 단위 연차와 대체휴무·법정 휴가, 말로 적거나 사진 속 글자로 채우기'],
+        ['연휴 추천 · 알림', '공휴일 앞뒤에 연차를 붙이면 며칠 쉬는지 추천, 휴가 전날과 연차가 사라지기 전 알림'],
+        ['함께 쉬기', '커플·친구·팀 그룹과 쉬는 날을 공유하고 모두 쉬는 날 찾기 (메모는 공유하지 않음)'],
+        ['근무표 · 기록 지키기', '교대 근무표, 계정 저장과 Google 드라이브 백업, 연차 사용 내역서 PDF']
+      ],
+      dayoffShortsPlayAria: '연차메이트 앱 미리보기 영상 재생 (YouTube Shorts)',
+      dayoffShortsTitle: '연차메이트 앱 미리보기',
+      dayoffShortsLink: 'YouTube Shorts에서 보기',
+      badgeAppStoreAlt: 'App Store에서 다운로드하기',
+      badgeGooglePlayAlt: 'Google Play에서 다운로드',
 
       proj3Kicker: 'GitHub · 데스크톱 유틸리티',
       proj3Desc: 'Python과 PyQt6로 제작한 크로스플랫폼 PDF 용량 압축 데스크톱 앱입니다. Windows·macOS·Linux 환경에서 /screen, /ebook, /printer, /prepress 품질 프리셋을 선택해 PDF 파일을 일괄 압축하고 결과 폴더에 깔끔하게 저장합니다.',
@@ -166,7 +178,7 @@
       contactHeading: '연락하기',
       contactSubheading: '프로젝트 협업이나 출시 앱 관련 문의는 아래 이메일 또는 폼으로 보내주세요.',
       contactDirectTitle: '직접 연락 및 채널',
-      contactDirectDesc: '이메일 주소를 복사해 메일을 보내거나, GitHub · Google Play에서 더 많은 작업물을 확인하실 수 있습니다.',
+      contactDirectDesc: '이메일 주소를 복사해 메일을 보내거나, GitHub · Google Play · App Store에서 더 많은 작업물을 확인하실 수 있습니다.',
       copyEmailBtn: '이메일 복사',
       copySuccess: '이메일 주소가 클립보드에 복사되었습니다.',
       copyFail: '클립보드 복사에 실패했습니다. 직접 주소를 선택해 복사해 주세요.',
@@ -219,7 +231,7 @@
       heroBadge: 'Embedded · Mobile · Desktop Software',
       heroTitleLine1: 'Bridging field hardware',
       heroTitleLine2: 'and practical software',
-      heroLead: 'From STM32 firmware to Flutter Android apps, Python desktop utilities, and MCP developer tooling—designing reliable software built for everyday engineering workflows.',
+      heroLead: 'From STM32 firmware to Flutter Android and iOS apps, Python desktop utilities, and MCP developer tooling—designing reliable software built for everyday engineering workflows.',
       heroCtaProjects: 'Explore Projects',
       heroCtaContact: 'Get in Touch',
       avatarAlt: 'BlessingQ profile photo',
@@ -252,7 +264,7 @@
       aboutCard3List: [
         'Published a YModem, ST-LINK & AVR firmware and Modbus RTU tool on Google Play',
         '100% on-device PDF signing, redaction & security mobile app',
-        'DayOff Mate: annual leave calculator with shared days off (coming soon)',
+        'Published DayOff Mate, an annual leave calculator with shared days off, on Google Play and the App Store',
         'Cross-platform PyQt6 GUI utilities for Windows, macOS & Linux',
         'Legacy C/C++ UTF-8 encoding converter & desktop viewer releases'
       ],
@@ -280,7 +292,7 @@
       linkPrivacy: 'Privacy Policy',
       enlargePrefix: 'Enlarge: ',
 
-      proj2Kicker: 'Google Play · Mobile PDF App',
+      proj2Kicker: 'Google Play · App Store · Mobile PDF App',
       proj2Title: 'LoupePDF',
       proj2Desc: 'A 100% on-device PDF and image security toolkit. Every document you open, sign, merge, encrypt or watermark stays on your phone and is never uploaded to a server. A 2.5x loupe lands signatures on tight contract lines, and watermarks and redaction keep ID copies safe. Works offline.',
       proj2Points: [
@@ -292,7 +304,7 @@
       ],
       lpGalleryAria: 'LoupePDF screenshots',
 
-      proj6Kicker: 'Android · Coming soon',
+      proj6Kicker: 'Google Play · App Store · Annual Leave App',
       proj6Title: 'DayOff Mate (연차메이트)',
       proj6Pill1: 'Leave left · Expiry',
       proj6Pill2: 'Long weekends',
@@ -301,6 +313,18 @@
       proj6Tag1: 'Korean labor law leave calc',
       proj6Tag2: 'Widgets · Reminders',
       linkDayoffInfo: 'About the app',
+      proj6Points: [
+        ['Leave left · Expiry', 'Hire-date and fiscal-year systems, including first-year monthly leave, with the calculation shown step by step'],
+        ['Easy logging', 'Full, half, quarter and hourly leave, substitute days off and statutory leave; type it in plain words or read it from a photo'],
+        ['Long weekends · Reminders', 'See how many days in a row you get by adding leave around public holidays; reminders before leave and before it expires'],
+        ['Days off together', 'Share days off with couple, friend or team groups and find days when everyone is off (notes are never shared)'],
+        ['Shifts · Backup', 'Shift schedules, account sync and Google Drive backup, leave history as PDF']
+      ],
+      dayoffShortsPlayAria: 'Play the DayOff Mate preview video (YouTube Shorts)',
+      dayoffShortsTitle: 'DayOff Mate app preview',
+      dayoffShortsLink: 'Watch on YouTube Shorts',
+      badgeAppStoreAlt: 'Download on the App Store',
+      badgeGooglePlayAlt: 'Get it on Google Play',
 
       proj3Kicker: 'GitHub · Desktop Utility',
       proj3Desc: 'A cross-platform PDF size reduction desktop app built with Python and PyQt6. Runs on Windows, macOS, and Linux with Ghostscript /screen, /ebook, /printer, and /prepress presets and organized output folders.',
@@ -323,7 +347,7 @@
       contactHeading: 'Get in Touch',
       contactSubheading: 'Reach out directly via email or use the inquiry form below for project collaboration.',
       contactDirectTitle: 'Direct Contact & Links',
-      contactDirectDesc: 'Copy the email address below or explore published releases on GitHub and Google Play.',
+      contactDirectDesc: 'Copy the email address below or explore published releases on GitHub, Google Play and the App Store.',
       copyEmailBtn: 'Copy Email',
       copySuccess: 'Email address copied to clipboard.',
       copyFail: 'Copy failed. Please select and copy the email manually.',
@@ -442,6 +466,11 @@
       if (Object.prototype.hasOwnProperty.call(dict, key)) {
         el.setAttribute('alt', dict[key]);
       }
+    });
+
+    document.querySelectorAll('img[data-src-ko][data-src-en]').forEach(function (img) {
+      var next = img.getAttribute(currentLang === 'en' ? 'data-src-en' : 'data-src-ko');
+      if (img.getAttribute('src') !== next) img.setAttribute('src', next);
     });
 
     document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
@@ -733,6 +762,23 @@
     document.querySelectorAll('.thumb-btn[data-gallery]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         openShotDialog(btn.getAttribute('data-gallery'), btn.getAttribute('data-shot-index'), btn);
+      });
+    });
+
+    document.querySelectorAll('.shorts-player[data-yt-id]').forEach(function (box) {
+      var playBtn = box.querySelector('.shorts-play');
+      if (!playBtn) return;
+      playBtn.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.getAttribute('data-yt-id')) +
+          '?autoplay=1&playsinline=1&rel=0';
+        iframe.title = COPY[currentLang].dayoffShortsTitle;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(iframe);
+        box.classList.add('is-playing');
+        iframe.focus();
       });
     });
 

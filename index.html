@@ -115,7 +115,7 @@
             <span data-i18n="heroTitleLine2">실용적인 소프트웨어를 잇습니다</span>
           </h1>
           <p class="hero-lead" data-i18n="heroLead">
-            STM32 펌웨어부터 Flutter Android 앱, Python 데스크톱 유틸리티 및 MCP 개발 도구까지. 현업과 일상에서 바로 쓰이는 단단하고 직관적인 소프트웨어를 설계하고 구현합니다.
+            STM32 펌웨어부터 Flutter Android·iOS 앱, Python 데스크톱 유틸리티 및 MCP 개발 도구까지. 현업과 일상에서 바로 쓰이는 단단하고 직관적인 소프트웨어를 설계하고 구현합니다.
           </p>
 
           <div class="hero-cta">
@@ -139,6 +139,7 @@
               <div class="profile-links">
                 <a href="https://github.com/BlessingQ" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://play.google.com/store/apps/dev?id=4667928472575740147" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="https://apps.apple.com/developer/id6839189509" target="_blank" rel="noopener noreferrer">App Store</a>
                 <a href="mailto:ejok9194@gmail.com">ejok9194@gmail.com</a>
               </div>
             </div>
@@ -226,7 +227,7 @@
             <ul class="about-list" data-i18n-list="aboutCard3List">
               <li>YModem·ST-LINK·AVR 펌웨어 쓰기와 Modbus RTU 도구 Google Play 출시</li>
               <li>100% 온디바이스 PDF 편집·전자서명·마스킹 모바일 앱 개발</li>
-              <li>연차 계산·같이 쉬는 날 공유 앱 연차메이트 (출시 준비 중)</li>
+              <li>연차 계산·같이 쉬는 날 공유 앱 연차메이트 Google Play·App Store 출시</li>
               <li>Windows · macOS · Linux 지원 PyQt6 데스크톱 유틸리티</li>
               <li>C/C++ 소스 UTF-8 변환 및 프레임 뷰어 유틸리티 배포</li>
             </ul>
@@ -286,14 +287,10 @@
                   <span class="tag">Modbus RTU</span>
                 </div>
 
-                <div class="card-links">
-                  <a
-                    class="card-link-btn"
-                    href="https://play.google.com/store/apps/details?id=com.blessingq.ymodem_uploader"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-i18n="linkPlayStore"
-                  >Google Play에서 보기</a>
+                <div class="store-badges">
+                  <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.blessingq.ymodem_uploader" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/badges/google-play-ko.png" data-src-ko="assets/images/badges/google-play-ko.png" data-src-en="assets/images/badges/google-play-en.png" alt="Google Play에서 다운로드" data-i18n-alt="badgeGooglePlayAlt" width="135" height="40" loading="lazy" />
+                  </a>
                   <a class="card-link-btn" href="Embedded_Toolkit/policy/" data-i18n="linkPrivacy">개인정보처리방침</a>
                 </div>
               </div>
@@ -346,7 +343,7 @@
                     aria-hidden="true"
                   />
                   <div>
-                    <span class="project-kicker" data-i18n="proj2Kicker">Google Play · 모바일 PDF 앱</span>
+                    <span class="project-kicker" data-i18n="proj2Kicker">Google Play · App Store · 모바일 PDF 앱</span>
                     <h3 class="project-title" data-i18n="proj2Title">루페PDF (LoupePDF)</h3>
                   </div>
                 </div>
@@ -363,14 +360,13 @@
                   <span class="tag">On-Device OCR</span>
                 </div>
 
-                <div class="card-links">
-                  <a
-                    class="card-link-btn"
-                    href="https://play.google.com/store/apps/details?id=com.blessingq.loupepdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-i18n="linkPlayStore"
-                  >Google Play에서 보기</a>
+                <div class="store-badges">
+                  <a class="store-badge" href="https://apps.apple.com/app/id6839213913" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/badges/app-store-ko.svg" data-src-ko="assets/images/badges/app-store-ko.svg" data-src-en="assets/images/badges/app-store-en.svg" alt="App Store에서 다운로드하기" data-i18n-alt="badgeAppStoreAlt" width="130" height="40" loading="lazy" />
+                  </a>
+                  <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.blessingq.loupepdf" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/badges/google-play-ko.png" data-src-ko="assets/images/badges/google-play-ko.png" data-src-en="assets/images/badges/google-play-en.png" alt="Google Play에서 다운로드" data-i18n-alt="badgeGooglePlayAlt" width="135" height="40" loading="lazy" />
+                  </a>
                   <a class="card-link-btn" href="loupePDF/privacy.html" data-i18n="linkPrivacy">개인정보처리방침</a>
                 </div>
               </div>
@@ -412,49 +408,82 @@
             </div>
           </article>
 
-          <article class="project-card reveal-item" id="dayoffmate">
-            <div class="project-head">
-              <img
-                src="dayoffmate/icon.svg"
-                alt=""
-                width="52"
-                height="52"
-                loading="lazy"
-                class="project-app-icon"
-                aria-hidden="true"
-              />
-              <div>
-                <span class="project-kicker" data-i18n="proj6Kicker">Android · 출시 준비 중</span>
-                <h3 class="project-title" data-i18n="proj6Title">연차메이트 (DayOff Mate)</h3>
+          <article class="project-card is-feature reveal-item" id="dayoffmate">
+            <div class="feature-top has-video">
+              <div class="feature-main">
+                <div class="project-head">
+                  <img
+                    src="dayoffmate/icon.svg"
+                    alt=""
+                    width="52"
+                    height="52"
+                    loading="lazy"
+                    class="project-app-icon"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <span class="project-kicker" data-i18n="proj6Kicker">Google Play · App Store · 연차 관리 앱</span>
+                    <h3 class="project-title" data-i18n="proj6Title">연차메이트 (DayOff Mate)</h3>
+                  </div>
+                </div>
+
+                <p class="project-desc" data-i18n="proj6Desc">
+                  입사일만 넣으면 남은 연차와 소멸일을 계산하는 앱입니다. 입사일·회계연도 기준을 모두 지원하고, 반차·반반차·시간 단위 휴가를 달력에 기록하며, 공휴일에 붙여 쉬는 연휴를 추천합니다. 로그인하면 커플·가족·팀 그룹과 쉬는 날을 함께 보고 모두 쉬는 날을 찾습니다.
+                </p>
+
+                <div class="tag-row">
+                  <span class="tag">Flutter</span>
+                  <span class="tag">Firebase</span>
+                  <span class="tag" data-i18n="proj6Tag1">근로기준법 연차 계산</span>
+                  <span class="tag" data-i18n="proj6Tag2">위젯 · 알림</span>
+                </div>
+
+                <div class="store-badges">
+                  <a class="store-badge" href="https://apps.apple.com/app/id6839189507" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/badges/app-store-ko.svg" data-src-ko="assets/images/badges/app-store-ko.svg" data-src-en="assets/images/badges/app-store-en.svg" alt="App Store에서 다운로드하기" data-i18n-alt="badgeAppStoreAlt" width="130" height="40" loading="lazy" />
+                  </a>
+                  <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.blessingq.dayoffmate" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/images/badges/google-play-ko.png" data-src-ko="assets/images/badges/google-play-ko.png" data-src-en="assets/images/badges/google-play-en.png" alt="Google Play에서 다운로드" data-i18n-alt="badgeGooglePlayAlt" width="135" height="40" loading="lazy" />
+                  </a>
+                  <a class="card-link-btn" href="dayoffmate/" data-i18n="linkDayoffInfo">앱 소개</a>
+                  <a class="card-link-btn" href="dayoffmate/privacy.html" data-i18n="linkPrivacy">개인정보처리방침</a>
+                </div>
               </div>
-            </div>
 
-            <div class="card-visual-strip" aria-hidden="true">
-              <div class="preset-row">
-                <span class="mini-pill is-text is-accent" data-i18n="proj6Pill1">남은 연차 · 소멸일</span>
-                <span class="mini-pill is-text" data-i18n="proj6Pill2">연휴 추천</span>
-                <span class="mini-pill is-text" data-i18n="proj6Pill3">같이 쉬는 날</span>
+              <ul class="point-list" data-i18n-list="proj6Points">
+                <li><strong>남은 연차 · 소멸일</strong>입사일·회계연도 기준과 입사 첫해 월차까지 계산하고, 계산 근거를 펼쳐 보기</li>
+                <li><strong>쉽게 기록</strong>연차·반차·반반차·시간 단위 연차와 대체휴무·법정 휴가, 말로 적거나 사진 속 글자로 채우기</li>
+                <li><strong>연휴 추천 · 알림</strong>공휴일 앞뒤에 연차를 붙이면 며칠 쉬는지 추천, 휴가 전날과 연차가 사라지기 전 알림</li>
+                <li><strong>함께 쉬기</strong>커플·친구·팀 그룹과 쉬는 날을 공유하고 모두 쉬는 날 찾기 (메모는 공유하지 않음)</li>
+                <li><strong>근무표 · 기록 지키기</strong>교대 근무표, 계정 저장과 Google 드라이브 백업, 연차 사용 내역서 PDF</li>
+              </ul>
+
+              <div class="shorts-col">
+                <div class="shorts-player" data-yt-id="e-mgX6y5UyM">
+                  <button
+                    class="shorts-play"
+                    type="button"
+                    aria-label="연차메이트 앱 미리보기 영상 재생 (YouTube Shorts)"
+                    data-i18n-aria-label="dayoffShortsPlayAria"
+                  >
+                    <img src="assets/images/dayoffmate-shorts.webp" alt="" width="480" height="1040" loading="lazy" />
+                    <span class="shorts-play-icon" aria-hidden="true">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" /></svg>
+                    </span>
+                  </button>
+                </div>
+                <a
+                  class="shorts-link"
+                  href="https://www.youtube.com/shorts/e-mgX6y5UyM"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="dayoffShortsLink"
+                >YouTube Shorts에서 보기</a>
               </div>
-            </div>
-
-            <p class="project-desc" data-i18n="proj6Desc">
-              입사일만 넣으면 남은 연차와 소멸일을 계산하는 앱입니다. 입사일·회계연도 기준을 모두 지원하고, 반차·반반차·시간 단위 휴가를 달력에 기록하며, 공휴일에 붙여 쉬는 연휴를 추천합니다. 로그인하면 커플·가족·팀 그룹과 쉬는 날을 함께 보고 모두 쉬는 날을 찾습니다.
-            </p>
-
-            <div class="tag-row">
-              <span class="tag">Flutter</span>
-              <span class="tag">Firebase</span>
-              <span class="tag" data-i18n="proj6Tag1">근로기준법 연차 계산</span>
-              <span class="tag" data-i18n="proj6Tag2">위젯 · 알림</span>
-            </div>
-
-            <div class="card-links">
-              <a class="card-link-btn" href="dayoffmate/" data-i18n="linkDayoffInfo">앱 소개</a>
-              <a class="card-link-btn" href="dayoffmate/privacy.html" data-i18n="linkPrivacy">개인정보처리방침</a>
             </div>
           </article>
 
-          <article class="project-card reveal-item">
+          <article class="project-card is-compact reveal-item">
             <div class="project-head">
               <img
                 src="assets/images/pdfcompressor-icon.webp"
@@ -502,7 +531,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal-item">
+          <article class="project-card is-compact reveal-item">
             <div class="project-head">
               <div class="project-icon-badge" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -550,7 +579,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal-item">
+          <article class="project-card is-compact reveal-item">
             <div class="project-head">
               <img
                 src="assets/images/encoding-icon.svg"
@@ -673,7 +702,7 @@
         <div class="contact-grid">
           <aside class="contact-info-card reveal-item">
             <h3 data-i18n="contactDirectTitle">직접 연락 및 채널</h3>
-            <p data-i18n="contactDirectDesc">이메일 주소를 복사해 메일을 보내거나, GitHub · Google Play에서 더 많은 작업물을 확인하실 수 있습니다.</p>
+            <p data-i18n="contactDirectDesc">이메일 주소를 복사해 메일을 보내거나, GitHub · Google Play · App Store에서 더 많은 작업물을 확인하실 수 있습니다.</p>
 
             <div class="direct-email-row">
               <span class="direct-email-addr" id="email-addr">ejok9194@gmail.com</span>
@@ -684,6 +713,7 @@
             <div class="card-links">
               <a class="card-link-btn" href="https://github.com/BlessingQ" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a class="card-link-btn" href="https://play.google.com/store/apps/dev?id=4667928472575740147" target="_blank" rel="noopener noreferrer">Google Play</a>
+              <a class="card-link-btn" href="https://apps.apple.com/developer/id6839189509" target="_blank" rel="noopener noreferrer">App Store</a>
             </div>
           </aside>
 
@@ -755,6 +785,7 @@
       <div class="footer-links">
         <a href="https://github.com/BlessingQ" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://play.google.com/store/apps/dev?id=4667928472575740147" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="https://apps.apple.com/developer/id6839189509" target="_blank" rel="noopener noreferrer">App Store</a>
         <a href="loupePDF/privacy.html" data-i18n="footerPrivacy">LoupePDF 개인정보처리방침</a>
       </div>
     </div>
