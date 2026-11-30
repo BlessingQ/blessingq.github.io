@@ -7,7 +7,7 @@
   <meta name="robots" content="index,follow">
   <meta name="color-scheme" content="light">
   <title>연차메이트 (DayOff Mate) - Annual leave calculator and days off together</title>
-  <meta name="description" content="DayOff Mate (연차메이트): enter your hire date and see your remaining annual leave and when it expires. Record half and quarter days, find long weekends, and share days off with your partner or team. Developer: JAEYOUNG LEE (blessingq).">
+  <meta name="description" content="DayOff Mate (연차메이트): enter your hire date and see your remaining annual leave and when it expires. Record half and quarter days, keep shift schedules and extra shifts, estimate pay and delivery earnings, and share days off with your partner or team. iPhone and Android. Developer: JAEYOUNG LEE (blessingq).">
   <link rel="canonical" href="https://blessingq.github.io/dayoffmate/en/">
   <link rel="alternate" hreflang="ko" href="https://blessingq.github.io/dayoffmate/ko/">
   <link rel="alternate" hreflang="en" href="https://blessingq.github.io/dayoffmate/en/">
@@ -15,10 +15,11 @@
   <link rel="icon" type="image/svg+xml" href="/dayoffmate/icon.svg">
   <link rel="apple-touch-icon" href="/dayoffmate/icon-192.png">
   <meta property="og:title" content="연차메이트 (DayOff Mate)">
-  <meta property="og:description" content="Enter your hire date and see your remaining annual leave and when it expires. Record half and quarter days, find long weekends, and share days off with your partner or team.">
+  <meta property="og:description" content="Annual leave, shift work and pay in one app: remaining leave and expiry dates, shift schedules and extra shifts, estimated pay and delivery earnings, and days off together.">
   <meta property="og:image" content="https://blessingq.github.io/dayoffmate/icon-192.png">
   <meta property="og:url" content="https://blessingq.github.io/dayoffmate/en/">
   <link rel="stylesheet" href="/dayoffmate/style.css">
+  <link rel="stylesheet" href="/dayoffmate/landing.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -48,29 +49,118 @@
   </header>
 
   <main id="main">
-    <article class="card" id="en" lang="en">
-      <div class="hero">
-        <img src="/dayoffmate/icon.svg" alt="DayOff Mate app icon" width="96" height="96">
-        <div>
-          <h1>연차메이트 <span lang="en">(DayOff Mate)</span></h1>
-          <p class="tagline">Enter your hire date and see your remaining annual leave and when it expires. Record half and quarter days, find long weekends, and share days off with your partner or team.</p>
+    <section class="lp-hero" lang="en" aria-labelledby="en-title">
+      <div>
+        <h1 id="en-title" class="lp-title">DayOff Mate <small lang="ko">연차메이트</small></h1>
+        <p class="lp-lead">Annual leave, shift work and pay, worked out in one app.</p>
+        <p class="lp-sub">Enter your hire date to see your remaining leave and when it expires, then keep your shift schedule and extra shifts, estimated pay and delivery earnings, and days off together in one place.</p>
+        <div class="lp-stores">
+          <a class="lp-store" href="https://apps.apple.com/app/id6839189507"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>iPhone · Apple Watch</small><strong>Download on the App Store</strong></span></a>
+          <a class="lp-store" href="https://play.google.com/store/apps/details?id=com.blessingq.dayoffmate"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>Android</small><strong>Get it on Google Play</strong></span></a>
+        </div>
+        <div class="badge-row">
+          <span class="badge">Free</span>
+          <span class="badge">No sign-in needed</span>
+          <span class="badge"><span>English · <span lang="ko">한국어</span></span></span>
         </div>
       </div>
-      <div class="badge-row">
-        <span class="badge">Android · coming to Google Play</span>
-        <span class="badge">Free</span>
-        <span class="badge green">No sign-in needed</span>
-      </div>
+      <figure class="lp-shot">
+        <img src="/dayoffmate/screens/en/home.webp" width="644" height="1400" decoding="async" alt="DayOff Mate leave screen: 8 yr 4 mo at work, a ‘Tomorrow: Annual leave’ reminder, and Year 9 leave with 14.25 days left (granted 18, used 1.5, planned 2.25), expiring 2027.07.17.">
+      </figure>
+    </section>
 
-      <h2 class="first">What it does</h2>
-      <ul class="feature-grid">
-        <li><strong>Automatic leave calculation</strong>Supports both hire-date and fiscal-year bases. See first-year monthly leave, the switch to 15 days, length of service, expiry dates and the next grant at a glance.</li>
-        <li><strong>Easy records</strong>Log annual leave, half days, quarter days, hourly leave, substitute days, health and family-event leave on a calendar. Record several days at once; weekends and holidays are skipped automatically.</li>
-        <li><strong>Long-weekend suggestions</strong>See how many days you can rest by adding leave around public holidays.</li>
-        <li><strong>Days off together</strong>Sign in to see days off with couple, friends, family or team groups and find days when everyone is off. You choose what each group can see.</li>
-        <li><strong>Reminders and widgets</strong>Get reminders before your leave and before it expires, and see remaining leave on a home-screen widget.</li>
-        <li><strong>Calendar and backup</strong>Add days off to your phone calendar, and keep your records safe with Google Drive auto-backup or a backup file.</li>
-      </ul>
+    <div class="lp-features" lang="en">
+      <section class="lp-feature has-shot" id="en-leave" aria-labelledby="en-leave-title">
+        <div>
+          <span class="lp-kicker">Annual leave</span>
+          <h2 id="en-leave-title">Leave calculated and recorded</h2>
+          <p>See your remaining leave, expiry dates and the next grant, by hire date or by fiscal year.</p>
+          <ul>
+            <li>Record annual leave, half days, quarter days, hourly leave, substitute days, health and family-event leave. Add several days at once.</li>
+            <li>On half and quarter days, see when you leave or come back and how long is left.</li>
+            <li>Get long-weekend suggestions around public holidays and reminders before your leave and before it expires.</li>
+            <li>See roughly what your remaining leave is worth with “What's it worth?”.</li>
+          </ul>
+        </div>
+        <figure class="lp-shot">
+          <img src="/dayoffmate/screens/en/record.webp" width="644" height="1400" decoding="async" alt="Record leave screen: choosing a half day in the afternoon on Wed, Dec 2 shows ‘Finish at 13:30’." loading="lazy">
+        </figure>
+      </section>
+
+      <section class="lp-feature has-shot wide flip" id="en-shift" aria-labelledby="en-shift-title">
+        <div>
+          <span class="lp-kicker">Shift work</span>
+          <h2 id="en-shift-title">Shift schedules and extra shifts</h2>
+          <p>Enter a rotation such as day, night and off, and the shift calendar fills in. Leave follows your shift schedule too.</p>
+          <ul>
+            <li>Use a rotation, the same shifts every week, or enter days one by one.</li>
+            <li>Weekend and holiday shifts count toward leave; weekday days off don't.</li>
+            <li>Record extra shifts by name and hours (for example, night extra 2.5 h). You're told before saving if one overlaps your shift.</li>
+            <li>See today's shift on the shift calendar widget and on Apple Watch.</li>
+          </ul>
+        </div>
+        <div class="lp-pair">
+          <figure class="lp-shot">
+            <img src="/dayoffmate/screens/en/shifts.webp" width="623" height="1400" decoding="async" alt="Android shift calendar, Korean UI: November 2026 with day, evening and night shifts and days off, a 2.5-hour night extra shift on the 15th, a 4-hour day extra shift on the 21st and annual leave on the 26th." loading="lazy">
+            <figcaption>Shift calendar (Android, Korean UI)</figcaption>
+          </figure>
+          <figure class="lp-shot watch">
+            <img src="/dayoffmate/screens/en/watch.webp" width="422" height="514" decoding="async" alt="Apple Watch shift screen: today Day 09:00–18:00, annual leave tomorrow, and six days from the 27th: Day, Annual leave, Evening, Night, Night, Off." loading="lazy">
+            <figcaption>Today's shift (Apple Watch)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-feature has-shot wide" id="en-pay" aria-labelledby="en-pay-title">
+        <div>
+          <span class="lp-kicker">Pay · Delivery</span>
+          <h2 id="en-pay-title">Estimated pay and delivery earnings</h2>
+          <p>Estimate this month's pay (before tax) from your shifts and extra shifts.</p>
+          <ul>
+            <li>Hourly or monthly pay, and the ordinary hourly wage for premiums (for example, 209 or 144 monthly base hours).</li>
+            <li>Under standard working hours, overtime past 8 hours a day or 40 a week and holiday and night premiums follow the law. Shift or company rules can be set directly.</li>
+            <li>Unpaid breaks are taken out per shift type, and time off on half and quarter days is left out.</li>
+            <li>Delivery log: hours, orders, fees, bonuses, deductions and running costs per platform, with a monthly total.</li>
+          </ul>
+          <p class="lp-note">Estimates before tax and social insurance. Pay and earnings stay on your phone. Legal-basis pay, unpaid breaks and the delivery log arrive in the 1.1.1 update.</p>
+        </div>
+        <div class="lp-pair">
+          <figure class="lp-shot">
+            <img src="/dayoffmate/screens/en/pay.webp" width="644" height="1400" decoding="async" alt="iPhone estimated pay, Korean UI: 21 shifts and 160.5 hours plus 2 extra shifts (6.5 hours) this month; legal default with an ordinary wage of 13,636 won; monthly base 2,850,000 won, overtime 14 hours ×1.5, night premium 42 hours, fixed allowance, total 3,522,728 won; delivery earnings after costs 226,400 won." loading="lazy">
+            <figcaption>Estimated pay (iPhone, Korean UI)</figcaption>
+          </figure>
+          <figure class="lp-shot">
+            <img src="/dayoffmate/screens/en/delivery.webp" width="623" height="1400" decoding="async" alt="Android delivery log, Korean UI: November 2026 totals of 11 hours 30 minutes driving, 48 orders, 249,200 won gross, 244,300 won paid out after deductions and 226,400 won after running costs, with entries for platforms A and B." loading="lazy">
+            <figcaption>Delivery log (Android, Korean UI)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-feature" id="en-together" aria-labelledby="en-together-title">
+        <div>
+          <span class="lp-kicker">Together</span>
+          <h2 id="en-together-title">Days off together</h2>
+          <p>Sign in to make couple, friends, family or team groups and see days off together.</p>
+          <ul>
+            <li>The group calendar shows who is off, by name.</li>
+            <li>Find days when everyone is off, and how to make a long break by taking leave together.</li>
+            <li>You choose what each group can see. Notes and your hire date are never shared.</li>
+            <li>Join a group with an invite link or code.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="lp-cta" lang="en" aria-labelledby="en-cta-title">
+      <h2 id="en-cta-title">Get it free</h2>
+      <p>Start right away without signing in.</p>
+      <div class="lp-stores">
+        <a class="lp-store" href="https://apps.apple.com/app/id6839189507"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>iPhone · Apple Watch</small><strong>Download on the App Store</strong></span></a>
+        <a class="lp-store" href="https://play.google.com/store/apps/details?id=com.blessingq.dayoffmate"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>Android</small><strong>Get it on Google Play</strong></span></a>
+      </div>
+    </section>
+
+    <article class="card" id="en" lang="en">
       <p>Available in Korean and English. For foreign workers in Korea, the app links to official help lines (1577-0071, AI labor law counseling).</p>
 
       <h2>How your data is handled</h2>

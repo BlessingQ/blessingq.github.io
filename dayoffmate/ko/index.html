@@ -7,7 +7,7 @@
   <meta name="robots" content="index,follow">
   <meta name="color-scheme" content="light">
   <title>연차메이트 (DayOff Mate) - 연차 계산·같이 쉬는 날</title>
-  <meta name="description" content="연차메이트(DayOff Mate): 입사일만 넣으면 남은 연차와 소멸일을 계산해요. 반차·반반차 기록, 연휴 추천, 커플·팀과 쉬는 날 공유. 개발자 JAEYOUNG LEE (blessingq).">
+  <meta name="description" content="연차메이트(DayOff Mate): 입사일만 넣으면 남은 연차와 소멸일을 계산해요. 반차·반반차 기록, 교대 근무표·대근, 예상 급여와 배달 정산, 커플·팀과 쉬는 날 공유. iPhone·Android. 개발자 JAEYOUNG LEE (blessingq).">
   <link rel="canonical" href="https://blessingq.github.io/dayoffmate/ko/">
   <link rel="alternate" hreflang="ko" href="https://blessingq.github.io/dayoffmate/ko/">
   <link rel="alternate" hreflang="en" href="https://blessingq.github.io/dayoffmate/en/">
@@ -15,10 +15,11 @@
   <link rel="icon" type="image/svg+xml" href="/dayoffmate/icon.svg">
   <link rel="apple-touch-icon" href="/dayoffmate/icon-192.png">
   <meta property="og:title" content="연차메이트 (DayOff Mate)">
-  <meta property="og:description" content="입사일만 넣으면 남은 연차와 소멸일을 계산해요. 반차·반반차 기록, 연휴 추천, 커플·팀과 쉬는 날 공유까지.">
+  <meta property="og:description" content="연차부터 교대 근무, 급여까지. 남은 연차와 소멸일, 교대 근무표와 대근, 예상 급여와 배달 정산, 같이 쉬는 날을 한 앱에서.">
   <meta property="og:image" content="https://blessingq.github.io/dayoffmate/icon-192.png">
   <meta property="og:url" content="https://blessingq.github.io/dayoffmate/ko/">
   <link rel="stylesheet" href="/dayoffmate/style.css">
+  <link rel="stylesheet" href="/dayoffmate/landing.css">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -48,29 +49,118 @@
   </header>
 
   <main id="main">
-    <article class="card" id="ko" lang="ko">
-      <div class="hero">
-        <img src="/dayoffmate/icon.svg" alt="연차메이트 앱 아이콘" width="96" height="96">
-        <div>
-          <h1>연차메이트 <span lang="en">(DayOff Mate)</span></h1>
-          <p class="tagline">입사일만 넣으면 남은 연차와 소멸일을 계산해요. 반차·반반차 기록, 연휴 추천, 커플·팀과 쉬는 날 공유까지.</p>
+    <section class="lp-hero" aria-labelledby="ko-title">
+      <div>
+        <h1 id="ko-title" class="lp-title">연차메이트 <small lang="en">DayOff Mate</small></h1>
+        <p class="lp-lead">연차부터 교대 근무, 급여까지. 쉬는 날과 일한 날을 한 앱에서 계산해요.</p>
+        <p class="lp-sub">입사일만 넣으면 남은 연차와 소멸일을 알려 주고, 교대 근무표와 대근, 예상 급여와 배달 정산, 같이 쉬는 날까지 챙겨요.</p>
+        <div class="lp-stores">
+          <a class="lp-store" href="https://apps.apple.com/kr/app/id6839189507"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>iPhone · Apple Watch</small><strong>App Store에서 받기</strong></span></a>
+          <a class="lp-store" href="https://play.google.com/store/apps/details?id=com.blessingq.dayoffmate"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>Android</small><strong>Google Play에서 받기</strong></span></a>
+        </div>
+        <div class="badge-row">
+          <span class="badge">무료</span>
+          <span class="badge">로그인 없이 바로 사용</span>
+          <span class="badge"><span>한국어 · <span lang="en">English</span></span></span>
         </div>
       </div>
-      <div class="badge-row">
-        <span class="badge">Android · Google Play 출시 준비 중</span>
-        <span class="badge">무료</span>
-        <span class="badge green">로그인 없이 바로 사용</span>
-      </div>
+      <figure class="lp-shot">
+        <img src="/dayoffmate/screens/ko/home.webp" width="644" height="1400" decoding="async" alt="연차메이트 연차 화면. 근속 8년 4개월, ‘내일은 연차예요’ 알림, 9년 차 남은 연차 14.25일(발생 18, 사용 1.5, 예정 2.25), 2027.07.17 소멸, ‘연차 2일로 4일 쉬어요’ 연휴 추천.">
+      </figure>
+    </section>
 
-      <h2 class="first">이런 앱이에요</h2>
-      <ul class="feature-grid">
-        <li><strong>연차 자동 계산</strong>입사일 기준과 회계연도 기준을 모두 지원해요. 입사 첫해 월차와 15일 전환, 근속 기간, 소멸일, 다음 발생일을 한눈에 봐요.</li>
-        <li><strong>쉽게 기록</strong>연차, 반차, 반반차, 시간 단위, 대체휴무, 보건·경조휴가를 달력에 남겨요. 여러 날도 한 번에, 주말·공휴일은 자동으로 빠져요.</li>
-        <li><strong>연휴 추천</strong>공휴일 앞뒤로 연차를 붙이면 며칠 쉴 수 있는지 보여 줘요.</li>
-        <li><strong>같이 쉬는 날</strong>로그인하면 커플·친구·가족·팀 그룹과 쉬는 날을 함께 보고, 모두 쉬는 날을 찾아요. 무엇을 보여 줄지는 그룹마다 직접 골라요.</li>
-        <li><strong>알림과 위젯</strong>내일 연차, 연차 소멸 전 알림을 받고, 홈 화면 위젯으로 남은 연차를 바로 봐요.</li>
-        <li><strong>캘린더와 백업</strong>휴가를 휴대폰 캘린더에 넣고, Google 드라이브 자동 백업이나 파일로 기록을 지켜요.</li>
-      </ul>
+    <div class="lp-features">
+      <section class="lp-feature has-shot" id="ko-leave" aria-labelledby="ko-leave-title">
+        <div>
+          <span class="lp-kicker">연차</span>
+          <h2 id="ko-leave-title">연차 계산과 기록</h2>
+          <p>입사일 기준과 회계연도 기준으로 남은 연차, 소멸일, 다음 발생일을 계산해요.</p>
+          <ul>
+            <li>연차·반차·반반차·시간 단위, 대체휴무·보건·경조휴가를 기록해요. 여러 날도 한 번에 넣어요.</li>
+            <li>반차·반반차 날에는 퇴근·출근 시각과 남은 시간을 보여 줘요.</li>
+            <li>공휴일에 연차를 붙이는 연휴 추천, 내일 연차·소멸 전 알림을 받아요.</li>
+            <li>‘돈으로 보면?’으로 남은 연차를 금액으로 어림해요.</li>
+          </ul>
+        </div>
+        <figure class="lp-shot">
+          <img src="/dayoffmate/screens/ko/record.webp" width="644" height="1400" decoding="async" alt="연차 기록하기 화면. 12월 2일(수)에 반차 0.5일·오후를 고르면 13:30 퇴근이라고 보여 줘요." loading="lazy">
+        </figure>
+      </section>
+
+      <section class="lp-feature has-shot wide flip" id="ko-shift" aria-labelledby="ko-shift-title">
+        <div>
+          <span class="lp-kicker">교대 근무</span>
+          <h2 id="ko-shift-title">교대 근무표와 대근</h2>
+          <p>주간·야간·휴무처럼 교대 순서를 넣으면 근무 달력이 채워지고, 연차도 근무표대로 세요.</p>
+          <ul>
+            <li>교대 순서, 매주 같은 근무, 날짜별 직접 입력을 모두 쓸 수 있어요.</li>
+            <li>주말·공휴일 근무는 연차에 넣고, 평일 휴무는 빼요.</li>
+            <li>대근은 이름과 시간으로 기록하고(예: 야간대근 2.5시간), 근무와 겹치면 저장 전에 알려 줘요.</li>
+            <li>근무 달력 위젯과 Apple Watch에서 오늘 근무를 바로 봐요.</li>
+          </ul>
+        </div>
+        <div class="lp-pair">
+          <figure class="lp-shot">
+            <img src="/dayoffmate/screens/ko/shifts.webp" width="623" height="1400" decoding="async" alt="Android 근무 달력 화면. 2026년 11월 날마다 주간·석간·야간·휴무가 보이고, 15일 야간대근 2.5시간, 21일 주간대근 4시간, 26일 연차가 표시돼요." loading="lazy">
+            <figcaption>근무 달력 (Android)</figcaption>
+          </figure>
+          <figure class="lp-shot watch">
+            <img src="/dayoffmate/screens/ko/watch.webp" width="422" height="514" decoding="async" alt="Apple Watch 근무 화면. 오늘 근무 주간 09:00–18:00, 내일 연차, 27일부터 6일 동안 주간·연차·석간·야간·야간·휴무." loading="lazy">
+            <figcaption>오늘 근무 (Apple Watch)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-feature has-shot wide" id="ko-pay" aria-labelledby="ko-pay-title">
+        <div>
+          <span class="lp-kicker">급여 · 배달</span>
+          <h2 id="ko-pay-title">예상 급여와 배달 정산</h2>
+          <p>근무표와 대근 시간으로 이달 예상 급여(세전)를 계산해요.</p>
+          <ul>
+            <li>시급제·월급제, 가산 기준 통상시급(월 기준시간 209·144시간 등)을 넣어요.</li>
+            <li>일반 근로시간제는 하루 8시간·주 40시간을 넘는 연장, 휴일·야간 가산을 법정 기준으로 세요. 교대·회사 규정은 회사 기준으로 직접 정해요.</li>
+            <li>근무 종류마다 무급 휴게를 빼고, 반차·반반차 날은 쉰 시간을 빼요.</li>
+            <li>배달 기록: 플랫폼별 운행시간·건수·배달료·미션·공제·운행비를 적고 이달 정산을 봐요.</li>
+          </ul>
+          <p class="lp-note">세금·4대 보험료를 빼지 않은 어림값이에요. 급여·수입 정보는 이 휴대폰에만 저장해요. 법정 기준 계산, 무급 휴게, 배달 기록은 1.1.1 업데이트에서 추가돼요.</p>
+        </div>
+        <div class="lp-pair">
+          <figure class="lp-shot">
+            <img src="/dayoffmate/screens/ko/pay.webp" width="644" height="1400" decoding="async" alt="iPhone 예상 급여 화면. 이번 달 근무 21번 160.5시간, 대근 2번 6.5시간, 법정 기본·통상시급 13,636원, 월 기본급 2,850,000원, 연장 14시간 ×1.5, 야간 가산 42시간, 고정 수당, 합계 3,522,728원, 배달 기록 운행비 제외 수익 226,400원." loading="lazy">
+            <figcaption>예상 급여 (iPhone)</figcaption>
+          </figure>
+          <figure class="lp-shot">
+            <img src="/dayoffmate/screens/ko/delivery.webp" width="623" height="1400" decoding="async" alt="Android 배달 기록 화면. 2026년 11월 이달 정산: 운행시간 11시간 30분, 배달 48건, 총수입 249,200원, 공제 후 입금액 244,300원, 운행비 제외 수익 226,400원, 플랫폼 A·B의 정산서·시급 기록." loading="lazy">
+            <figcaption>배달 기록 (Android)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="lp-feature" id="ko-together" aria-labelledby="ko-together-title">
+        <div>
+          <span class="lp-kicker">함께</span>
+          <h2 id="ko-together-title">같이 쉬는 날</h2>
+          <p>로그인하면 커플·친구·가족·팀 그룹을 만들어 쉬는 날을 함께 봐요.</p>
+          <ul>
+            <li>그룹 달력에 그룹원이 쉬는 날이 이름으로 보여요.</li>
+            <li>모두 쉬는 날과, 같이 연차를 쓰면 길게 쉬는 날을 찾아 줘요.</li>
+            <li>무엇을 보여 줄지는 그룹마다 직접 골라요. 메모와 입사일은 공유하지 않아요.</li>
+            <li>초대 링크나 코드로 그룹에 들어와요.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="lp-cta" aria-labelledby="ko-cta-title">
+      <h2 id="ko-cta-title">무료로 받아 보세요</h2>
+      <p>로그인하지 않아도 바로 쓸 수 있어요.</p>
+      <div class="lp-stores">
+        <a class="lp-store" href="https://apps.apple.com/kr/app/id6839189507"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>iPhone · Apple Watch</small><strong>App Store에서 받기</strong></span></a>
+        <a class="lp-store" href="https://play.google.com/store/apps/details?id=com.blessingq.dayoffmate"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg><span><small>Android</small><strong>Google Play에서 받기</strong></span></a>
+      </div>
+    </section>
+
+    <article class="card" id="ko" lang="ko">
       <p>한국어와 영어로 쓸 수 있어요. 한국에서 일하는 외국인 근로자를 위해 공식 상담 창구(1577-0071, AI 노동법 상담)도 바로 연결해요.</p>
 
       <h2>내 데이터는 이렇게 다뤄요</h2>

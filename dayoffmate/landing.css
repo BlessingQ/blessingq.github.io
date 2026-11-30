@@ -1,0 +1,155 @@
+/* 연차메이트 (DayOff Mate) home page: first screen, store buttons, features.
+   Source: tool/site/landing.css in the app repo. build_public_pages.py and
+   build_dayoffmate_pages.py copy it next to style.css; only the home page links it.
+   Uses the variables from style.css. No external fonts, images or scripts. */
+
+/* First screen */
+.lp-hero {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  padding: 30px 22px 34px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: #ffffff;
+}
+@media (min-width: 760px) {
+  .lp-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); padding: 48px 40px; }
+}
+.lp-hero h1 {
+  color: #ffffff;
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+.lp-hero h1 small,
+.lp-hero h2.lp-title small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #c7d2fe;
+}
+/* The English home on the bilingual Firebase page uses h2 for its title */
+.lp-hero h2.lp-title {
+  color: #ffffff;
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+  line-height: 1.2;
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
+}
+.lp-lead { font-size: 1.2rem; line-height: 1.55; font-weight: 700; margin: 0 0 10px; }
+.lp-sub { color: #e0e7ff; margin: 0 0 4px; }
+.lp-hero .badge-row { margin: 14px 0 0; }
+.lp-hero .badge { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+.lp-hero a:not(.lp-store) { color: #ffffff; }
+
+/* Store buttons: text buttons (no store logos) that open the store pages */
+.lp-stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
+.lp-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: #0b1020;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.lp-store:hover { background: #000000; }
+.lp-store:focus-visible { outline: 3px solid #fcd34d; outline-offset: 3px; border-radius: 14px; }
+.lp-store svg { flex: none; }
+.lp-store small { display: block; font-size: 0.75rem; font-weight: 500; color: #d1d5db; }
+.lp-store strong { display: block; font-size: 1.05rem; font-weight: 700; }
+@media (max-width: 480px) {
+  .lp-store { flex: 1 1 100%; }
+}
+
+/* Screens (real captures; corners of the cut-out phone screen are rounded here) */
+.lp-shot { margin: 0; justify-self: center; text-align: center; }
+.lp-shot img {
+  display: block;
+  width: min(300px, 74vw);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 11% / 5.1%;
+  background: var(--bg);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+}
+.lp-shot.watch img { width: min(250px, 68vw); border-radius: 16%; }
+.lp-shot figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+.lp-hero .lp-shot figcaption { color: #c7d2fe; }
+
+/* Features */
+.lp-features { display: grid; gap: 20px; margin: 24px 0 0; }
+.lp-feature {
+  display: grid;
+  gap: 22px;
+  align-items: center;
+  padding: 26px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+@media (min-width: 760px) {
+  .lp-feature { padding: 34px 36px; }
+  .lp-feature.has-shot { grid-template-columns: minmax(0, 1fr) 280px; }
+  .lp-feature.has-shot.wide { grid-template-columns: minmax(0, 1fr) 420px; }
+  .lp-feature.has-shot.flip { grid-template-columns: 280px minmax(0, 1fr); }
+  .lp-feature.has-shot.wide.flip { grid-template-columns: 420px minmax(0, 1fr); }
+  .lp-feature.has-shot.flip > :last-child { order: -1; }
+}
+/* Two screens side by side (phone + phone, or phone + watch) */
+.lp-pair { display: flex; gap: 14px; justify-content: center; align-items: flex-end; }
+.lp-pair .lp-shot { flex: 1 1 0; min-width: 0; }
+.lp-feature .lp-pair .lp-shot img { width: 100%; max-width: 200px; }
+.lp-feature .lp-pair .lp-shot.watch img { max-width: 170px; }
+/* Narrow phones: one screen per row so the month calendar stays readable */
+@media (max-width: 559px) {
+  .lp-pair { flex-direction: column; align-items: center; gap: 22px; }
+  .lp-pair .lp-shot { flex: none; width: 100%; }
+  .lp-feature .lp-pair .lp-shot img { max-width: 270px; }
+  .lp-feature .lp-pair .lp-shot.watch img { max-width: 220px; }
+}
+.lp-feature .lp-shot img { width: min(260px, 70vw); box-shadow: 0 10px 28px rgba(17, 24, 39, 0.18); }
+.lp-feature .lp-shot.watch img { width: min(240px, 66vw); }
+.lp-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.lp-feature h2 { margin: 0 0 10px; padding: 0; border: none; font-size: 1.3rem; }
+.lp-feature ul { margin-bottom: 0; }
+.lp-note { margin: 12px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+/* Store buttons again under the features */
+.lp-cta {
+  margin: 24px 0;
+  padding: 28px 22px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  text-align: center;
+}
+.lp-cta h2 { margin: 0 0 6px; padding: 0; border: none; }
+.lp-cta p { margin: 0; color: var(--muted); }
+.lp-cta .lp-stores { justify-content: center; }
+
+/* Short bilingual notice on the Firebase home (Google user data, languages) */
+.lp-notice { margin: 24px 0; }
+
+@media print {
+  .lp-hero { background: none; color: #000000; }
+  .lp-hero h1, .lp-hero h2.lp-title, .lp-lead, .lp-sub { color: #000000; }
+  .lp-store { color: #000000; background: none; }
+}
