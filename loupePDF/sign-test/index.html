@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <!-- connect-src: 'none', or only the relay that hands on what it cannot read. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7IUDULjRl496Kj+kjQv8YT9Ec37pOLPANB5enI5CwhU='; style-src 'unsafe-inline'; img-src data:; connect-src wss://loupe-sign.ejok9194.workers.dev; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lAFNvs80yy+OM0smQq4mluUpKKcZ1A/KO6bgOZhzeB4='; style-src 'unsafe-inline'; img-src data:; connect-src wss://loupe-sign.ejok9194.workers.dev; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0A5BDB">
 <meta property="og:title" content="루페PDF 서명 | LoupePDF signing">
@@ -240,7 +240,8 @@ function connect(id, secret, tell) {
   // Some browsers never say that the net has gone: after the phone was put away, for one.
   function drop() { if (ws) { var w = ws; ws = null; w.close(); lost(); } }
   function ping() {
-    clearTimeout(beat); if (!ws || ws.readyState === 0) return;
+    if (!ws || ws.readyState === 0) return; // still opening: that has a limit of its own
+    clearTimeout(beat);
     if (ws.readyState > 1) return drop();
     ws.send('ping'); beat = setTimeout(drop, 6000);
   }
