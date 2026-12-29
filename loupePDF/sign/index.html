@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<!-- connect-src 'none': this page cannot send anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JSTahT9z030QyiXcE2fbBPFlLekm35J6oHZBCHlLOoQ='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A5BDB">
+<meta property="og:title" content="루페PDF 서명 | LoupePDF signing">
+<meta property="og:description" content="링크를 누르면 서명 화면이 열립니다. Open the link to see the signing page.">
+<meta property="og:type" content="website">
+<title>루페PDF 서명 | LoupePDF signing</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:#0A5BDB}
+body{color:#0D1526;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Roboto,"Noto Sans",sans-serif;overflow-wrap:break-word}
+:lang(ko) body{word-break:keep-all;letter-spacing:-.2px}
+header{background:#0A5BDB;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 22px 54px}
+header>*{max-width:516px;margin-inline:auto}
+:lang(ar) select{text-align-last:left;padding:0 10px 0 30px;background-position:left 10px center}
+header div{display:flex;justify-content:flex-end;margin-bottom:6px}
+header p{color:#DCE8FD;padding-top:4px}
+h1{font-size:27px;line-height:1.25;outline:0;text-wrap:balance}
+:lang(ko) h1{letter-spacing:-1px}
+h2{font-size:19px;margin:20px 4px 4px}
+main{background:#fff;border-radius:32px 32px 0 0;margin-top:-32px;min-height:calc(100vh - 90px);min-height:calc(100lvh - 90px)}
+main>div{max-width:560px;margin:auto;padding:22px 18px calc(110px + env(safe-area-inset-bottom))}
+select{-webkit-appearance:none;appearance:none;font:inherit;font-size:15px;min-height:44px;max-width:190px;margin-inline-end:-10px;padding:0 30px 0 10px;text-align-last:right;border:0;border-radius:22px;background:#0A5BDB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center;color:#fff}
+select option{color:#0D1526;background:#fff}
+button{font:inherit;font-weight:700;width:100%;min-height:56px;border:0;border-radius:28px;background:#0A5BDB;color:#fff;margin-top:12px;padding:10px 18px;cursor:pointer;touch-action:manipulation}
+button.q{background:#DDE9FC;color:#0848AF}
+button.t{width:auto;min-height:44px;background:none;color:#0A5BDB;padding:6px 10px;margin:0}
+button:active{filter:brightness(.92)}
+button:disabled{background:#E3E7F0;color:#5F6980;cursor:default}
+a{color:#0A5BDB}
+:focus-visible{outline:3px solid #0D1526;outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+h1:focus-visible{outline:0}
+.one{white-space:nowrap}
+.note{color:#465068;font-size:15.5px;margin:0 4px}
+.tell{border-inline-start:4px solid #F2B705;padding-block:2px;padding-inline-start:14px;margin:4px 4px 22px;font-size:16px}
+.pad{position:relative;height:230px;border:2px solid #0A5BDB;border-radius:22px;background:#fff;overflow:hidden}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.pad i{position:absolute;left:28px;right:28px;bottom:58px;border-bottom:1.5px solid #C3CBD8}
+.pad em{position:absolute;left:20px;right:20px;top:66px;text-align:center;font-style:normal;color:#5F6980}
+.row{display:flex;justify-content:flex-end;margin-top:4px}
+.qr{width:min(300px,82vw);margin:14px auto 6px;padding:16px;background:#fff;border:1.5px solid #D5DBE6;border-radius:24px}
+.qr svg{display:block;width:100%;height:auto}
+.ink{display:grid;place-items:center;min-height:150px;padding:22px;border-radius:22px;background:#F3F6FB;margin-bottom:10px}
+textarea{width:100%;height:110px;margin-top:12px;padding:12px;border:1.5px solid #8E99AE;border-radius:14px;font:13px/1.5 ui-monospace,Menlo,monospace;color:#0D1526;background:#fff;word-break:break-all;resize:none}
+[role=status]{min-height:26px;text-align:center;color:#0B5E31;font-weight:600;margin-top:12px}
+[role=status].no{color:#9C2020}
+footer{margin-top:44px;display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+footer a{min-height:44px;display:flex;align-items:center;padding:0 4px}
+</style>
+</head>
+<body>
+<header><div><select id="lang"></select></div><h1 id="title" tabindex="-1"></h1><p id="lead"></p></header>
+<main><div id="app"></div></main>
+<noscript><p style="padding:24px;background:#fff">JavaScript가 필요합니다. JavaScript is needed to sign here.</p></noscript>
+<script src="qrcode.js"></script>
+<script>
+'use strict';
+// Everything travels in the part of the address after "#", which browsers do not send to the server.
+//   #q=1.<number>                              a request
+//   #s=1.<number>.<time>.<check>.<strokes>     the signature that comes back
+// The app reads the same (lib/services/sign_link.dart).
+var WORDS = {"ko":{"askT":"서명을 요청받았습니다","askL":"문서를 먼저 읽고 서명해 주세요.","doc":"문서는 이 페이지에 없습니다. 요청한 분이 보여 주거나 따로 보낸 PDF를 확인해 주세요. 문서를 보지 못했다면 서명하지 마세요.","pad":"여기에 손가락으로 서명해 주세요","clear":"다시 쓰기","done":"서명 마치기","safe":"설치와 가입이 필요 없습니다. 서명은 이 기기 안에서 링크로 바뀌며, 서버에 저장하지 않습니다.","sentT":"이제 서명을 전달해 주세요","sentL":"요청한 분이 받아야 끝납니다.","near":"옆에 있으면","nearD":"요청한 분이 이 QR을 사진으로 찍은 뒤, 루페PDF에서 “서명 가져오기”, “사진에서 QR 읽기”를 차례로 누릅니다.","qrNo":"서명이 복잡해서 QR로 만들 수 없습니다. 아래에서 링크로 보내 주세요.","far":"멀리 있으면","farD":"요청을 받은 대화에 답장으로 보내 주세요.","send":"서명 보내기","hold":"복사하지 못했습니다. 아래 글을 길게 눌러 모두 복사해 주세요.","again":"서명 다시 하기","inT":"서명이 도착했습니다","inL":"앱에 넣으면 문서에 들어갑니다.","inD":"이 링크를 복사하고 루페PDF를 연 뒤, “서명 가져오기”, “붙여넣기”를 차례로 누르세요.","at":"서명한 시각: {time}","badT":"링크를 읽지 못했습니다","badD":"링크가 중간에 잘린 것 같습니다. 보낸 분에게 링크를 복사해서 다시 보내 달라고 해 주세요.","startT":"루페PDF 서명 페이지","startD":"루페PDF에서 보낸 서명 요청 링크를 누르면 여기서 서명할 수 있습니다.","made":"루페PDF 알아보기","privacy":"개인정보 처리방침","lang":"언어","copy":"링크 복사","copied":"링크를 복사했습니다."},"en":{"askT":"You are asked to sign","askL":"Read the document first, then sign.","doc":"The document is not on this page. Check the PDF that the person who asked showed or sent you. Do not sign if you have not seen it.","pad":"Sign here with your finger","clear":"Clear","done":"Finish signing","safe":"No app and no account needed. Your signature is turned into a link on this device and is not stored on a server.","sentT":"Now hand over your signature","sentL":"It is finished when the person who asked receives it.","near":"If you are together","nearD":"The person who asked takes a photo of this QR code, then presses “Get signature” and “Read a QR code from a photo” in LoupePDF.","qrNo":"This signature is too detailed for a QR code. Please send the link below.","far":"If you are apart","farD":"Send it as a reply in the chat where you were asked.","send":"Send signature","hold":"Copying did not work. Press and hold the text below and copy all of it.","again":"Sign again","inT":"The signature is here","inL":"Put it in with the app to add it to the document.","inD":"Copy this link, open LoupePDF, then press “Get signature” and “Paste”.","at":"Signed: {time}","badT":"This link can’t be read","badD":"It seems to have been cut short. Ask the sender to copy the link and send it again.","startT":"LoupePDF signing page","startD":"Open a signing link sent from LoupePDF to sign here.","made":"About LoupePDF","privacy":"Privacy policy","lang":"Language","copy":"Copy link","copied":"Link copied."},"ja":{"askT":"署名の依頼が届いています","askL":"先に文書を読んでから署名してください。","doc":"文書はこのページにはありません。依頼した方が見せた、または別に送ったPDFを確認してください。文書を見ていない場合は署名しないでください。","pad":"ここに指で署名してください","clear":"書き直す","done":"署名を終える","safe":"アプリも登録も不要です。署名はこの端末の中でリンクに変わり、サーバーには保存されません。","sentT":"署名を渡してください","sentL":"依頼した方が受け取ると完了です。","near":"近くにいるとき","nearD":"依頼した方がこのQRを写真に撮り、LoupePDFで「署名を取り込む」「写真からQRを読み取る」の順に押します。","qrNo":"署名が細かいためQRにできません。下からリンクで送ってください。","far":"離れているとき","farD":"依頼が届いたトークに返信として送ってください。","send":"署名を送る","hold":"コピーできませんでした。下の文字を長押しして、すべてコピーしてください。","again":"署名をやり直す","inT":"署名が届きました","inL":"アプリで取り込むと文書に入ります。","inD":"このリンクをコピーしてLoupePDFを開き、「署名を取り込む」「貼り付け」の順に押してください。","at":"署名した日時：{time}","badT":"リンクを読み取れません","badD":"リンクが途中で切れているようです。送った方に、リンクをコピーしてもう一度送ってもらってください。","startT":"LoupePDF 署名ページ","startD":"LoupePDFから送られた署名依頼のリンクを開くと、ここで署名できます。","made":"LoupePDFについて","privacy":"プライバシーポリシー","lang":"言語","copy":"リンクをコピー","copied":"リンクをコピーしました。"},"zh":{"askT":"有人请您签名","askL":"请先阅读文件，再签名。","doc":"文件不在此页面上。请查看对方给您看过或另外发送的 PDF。如果没有看过文件，请不要签名。","pad":"请用手指在此签名","clear":"重写","done":"完成签名","safe":"无需安装应用，也无需注册。签名在本设备上转换为链接，不会保存到服务器。","sentT":"请把签名交给对方","sentL":"对方收到后才算完成。","near":"对方在身边时","nearD":"请对方拍下这个二维码，然后在 LoupePDF 中依次点按“导入签名”和“从照片读取二维码”。","qrNo":"签名过于复杂，无法生成二维码。请用下面的链接发送。","far":"对方不在身边时","farD":"请在收到请求的聊天中回复发送。","send":"发送签名","hold":"无法复制。请长按下面的文字并全部复制。","again":"重新签名","inT":"签名已送达","inL":"在应用中导入后即可放入文件。","inD":"复制此链接，打开 LoupePDF，依次点按“导入签名”和“粘贴”。","at":"签名时间：{time}","badT":"无法读取此链接","badD":"链接似乎不完整。请让对方复制链接后重新发送。","startT":"LoupePDF 签名页面","startD":"打开从 LoupePDF 发送的签名链接，即可在此签名。","made":"了解 LoupePDF","privacy":"隐私政策","lang":"语言","copy":"复制链接","copied":"已复制链接。"},"zh_TW":{"askT":"有人請您簽名","askL":"請先閱讀文件，再簽名。","doc":"文件不在此頁面上。請查看對方給您看過或另外傳送的 PDF。如果沒有看過文件，請不要簽名。","pad":"請用手指在此簽名","clear":"重寫","done":"完成簽名","safe":"不必安裝 App，也不必註冊。簽名會在本裝置上轉換成連結，不會儲存到伺服器。","sentT":"請把簽名交給對方","sentL":"對方收到後才算完成。","near":"對方在身邊時","nearD":"請對方拍下這個 QR 碼，然後在 LoupePDF 中依序點按「匯入簽名」和「從照片讀取 QR 碼」。","qrNo":"簽名過於複雜，無法產生 QR 碼。請用下面的連結傳送。","far":"對方不在身邊時","farD":"請在收到請求的聊天中回覆傳送。","send":"傳送簽名","hold":"無法複製。請長按下面的文字並全部複製。","again":"重新簽名","inT":"簽名已送達","inL":"在 App 中匯入後即可放入文件。","inD":"複製此連結，開啟 LoupePDF，依序點按「匯入簽名」和「貼上」。","at":"簽名時間：{time}","badT":"無法讀取此連結","badD":"連結似乎不完整。請對方複製連結後重新傳送。","startT":"LoupePDF 簽名頁面","startD":"開啟從 LoupePDF 傳送的簽名連結，即可在此簽名。","made":"認識 LoupePDF","privacy":"隱私權政策","lang":"語言","copy":"複製連結","copied":"已複製連結。"},"de":{"askT":"Sie wurden um Ihre Unterschrift gebeten","askL":"Lesen Sie zuerst das Dokument und unterschreiben Sie dann.","doc":"Das Dokument ist nicht auf dieser Seite. Prüfen Sie die PDF, die Ihnen gezeigt oder geschickt wurde. Unterschreiben Sie nicht, wenn Sie das Dokument nicht gesehen haben.","pad":"Hier mit dem Finger unterschreiben","clear":"Löschen","done":"Fertig","safe":"Ohne App und ohne Konto. Ihre Unterschrift wird auf diesem Gerät in einen Link umgewandelt und nicht auf einem Server gespeichert.","sentT":"Geben Sie die Unterschrift jetzt weiter","sentL":"Fertig ist es, wenn die anfragende Person sie erhalten hat.","near":"Wenn Sie zusammen sind","nearD":"Die anfragende Person fotografiert diesen QR-Code und tippt in LoupePDF auf „Unterschrift holen“ und „QR-Code aus einem Foto lesen“.","qrNo":"Diese Unterschrift ist zu detailliert für einen QR-Code. Bitte senden Sie den Link unten.","far":"Wenn Sie nicht zusammen sind","farD":"Senden Sie sie als Antwort in dem Chat, in dem Sie gefragt wurden.","send":"Unterschrift senden","hold":"Kopieren hat nicht geklappt. Halten Sie den Text unten gedrückt und kopieren Sie ihn ganz.","again":"Neu unterschreiben","inT":"Die Unterschrift ist da","inL":"Mit der App kommt sie ins Dokument.","inD":"Kopieren Sie diesen Link, öffnen Sie LoupePDF und tippen Sie auf „Unterschrift holen“ und „Einfügen“.","at":"Unterschrieben: {time}","badT":"Dieser Link ist nicht lesbar","badD":"Er scheint abgeschnitten zu sein. Bitten Sie darum, den Link zu kopieren und erneut zu senden.","startT":"LoupePDF-Unterschriftenseite","startD":"Öffnen Sie einen Link aus LoupePDF, um hier zu unterschreiben.","made":"Über LoupePDF","privacy":"Datenschutz","lang":"Sprache","copy":"Link kopieren","copied":"Link kopiert."},"es":{"askT":"Le piden su firma","askL":"Lea primero el documento y después firme.","doc":"El documento no está en esta página. Revise el PDF que le enseñaron o le enviaron. No firme si no lo ha visto.","pad":"Firme aquí con el dedo","clear":"Borrar","done":"Terminar","safe":"Sin instalar nada y sin cuenta. Su firma se convierte en un enlace en este dispositivo y no se guarda en ningún servidor.","sentT":"Ahora entregue su firma","sentL":"Termina cuando la recibe quien la pidió.","near":"Si están juntos","nearD":"Quien la pidió hace una foto de este código QR y pulsa “Traer la firma” y “Leer un código QR de una foto” en LoupePDF.","qrNo":"La firma tiene demasiado detalle para un código QR. Envíe el enlace de abajo.","far":"Si no están juntos","farD":"Envíela como respuesta en el chat donde se la pidieron.","send":"Enviar firma","hold":"No se pudo copiar. Mantenga pulsado el texto de abajo y cópielo entero.","again":"Firmar de nuevo","inT":"Ha llegado la firma","inL":"Con la app se añade al documento.","inD":"Copie este enlace, abra LoupePDF y pulse “Traer la firma” y “Pegar”.","at":"Firmado: {time}","badT":"No se puede leer el enlace","badD":"Parece que está cortado. Pida que copien el enlace y se lo envíen otra vez.","startT":"Página de firma de LoupePDF","startD":"Abra un enlace de firma enviado desde LoupePDF para firmar aquí.","made":"Acerca de LoupePDF","privacy":"Política de privacidad","lang":"Idioma","copy":"Copiar enlace","copied":"Enlace copiado."},"fr":{"askT":"On vous demande de signer","askL":"Lisez d’abord le document, puis signez.","doc":"Le document n’est pas sur cette page. Vérifiez le PDF qu’on vous a montré ou envoyé. Ne signez pas si vous ne l’avez pas vu.","pad":"Signez ici avec le doigt","clear":"Effacer","done":"Terminer","safe":"Sans application ni compte. Votre signature est transformée en lien sur cet appareil et n’est pas enregistrée sur un serveur.","sentT":"Transmettez maintenant votre signature","sentL":"C’est terminé quand la personne qui l’a demandée la reçoit.","near":"Si vous êtes ensemble","nearD":"La personne qui l’a demandée prend ce code QR en photo, puis touche « Récupérer la signature » et « Lire un code QR sur une photo » dans LoupePDF.","qrNo":"Cette signature est trop détaillée pour un code QR. Envoyez le lien ci-dessous.","far":"Si vous êtes à distance","farD":"Envoyez-la en réponse dans la conversation où on vous l’a demandée.","send":"Envoyer la signature","hold":"La copie a échoué. Appuyez longuement sur le texte ci-dessous et copiez-le en entier.","again":"Signer à nouveau","inT":"La signature est arrivée","inL":"L’application l’ajoute au document.","inD":"Copiez ce lien, ouvrez LoupePDF, puis touchez « Récupérer la signature » et « Coller ».","at":"Signé : {time}","badT":"Ce lien est illisible","badD":"Il semble avoir été coupé. Demandez qu’on copie le lien et qu’on vous le renvoie.","startT":"Page de signature LoupePDF","startD":"Ouvrez un lien de signature envoyé depuis LoupePDF pour signer ici.","made":"À propos de LoupePDF","privacy":"Confidentialité","lang":"Langue","copy":"Copier le lien","copied":"Lien copié."},"pt":{"askT":"Pediram a sua assinatura","askL":"Leia primeiro o documento e depois assine.","doc":"O documento não está nesta página. Confira o PDF que mostraram ou enviaram a você. Não assine se não o viu.","pad":"Assine aqui com o dedo","clear":"Limpar","done":"Concluir","safe":"Sem instalar nada e sem conta. A assinatura vira um link neste aparelho e não é salva em servidor.","sentT":"Agora entregue a assinatura","sentL":"Termina quando a pessoa que pediu a recebe.","near":"Se estão juntos","nearD":"A pessoa que pediu fotografa este QR code e toca em “Trazer assinatura” e “Ler QR code de uma foto” no LoupePDF.","qrNo":"A assinatura tem detalhes demais para um QR code. Envie o link abaixo.","far":"Se estão longe","farD":"Envie como resposta na conversa em que pediram.","send":"Enviar assinatura","hold":"Não foi possível copiar. Toque e segure o texto abaixo e copie tudo.","again":"Assinar de novo","inT":"A assinatura chegou","inL":"Com o app, ela entra no documento.","inD":"Copie este link, abra o LoupePDF e toque em “Trazer assinatura” e “Colar”.","at":"Assinado: {time}","badT":"Não foi possível ler o link","badD":"Parece que ele foi cortado. Peça para copiarem o link e enviarem de novo.","startT":"Página de assinatura do LoupePDF","startD":"Abra um link de assinatura enviado pelo LoupePDF para assinar aqui.","made":"Sobre o LoupePDF","privacy":"Política de privacidade","lang":"Idioma","copy":"Copiar link","copied":"Link copiado."},"ru":{"askT":"Вас просят поставить подпись","askL":"Сначала прочитайте документ, затем подпишите.","doc":"Документа нет на этой странице. Проверьте PDF, который вам показали или прислали. Не подписывайте, если вы его не видели.","pad":"Распишитесь здесь пальцем","clear":"Стереть","done":"Готово","safe":"Без установки и регистрации. Подпись превращается в ссылку на этом устройстве и не хранится на сервере.","sentT":"Теперь передайте подпись","sentL":"Всё готово, когда её получит тот, кто просил.","near":"Если вы рядом","nearD":"Тот, кто просил, фотографирует этот QR-код и нажимает «Получить подпись» и «Считать QR-код с фото» в LoupePDF.","qrNo":"Подпись слишком подробная для QR-кода. Отправьте ссылку ниже.","far":"Если вы далеко","farD":"Отправьте её ответом в чат, где вас попросили.","send":"Отправить подпись","hold":"Не удалось скопировать. Нажмите и удерживайте текст ниже и скопируйте его целиком.","again":"Подписать заново","inT":"Подпись получена","inL":"Приложение добавит её в документ.","inD":"Скопируйте эту ссылку, откройте LoupePDF и нажмите «Получить подпись» и «Вставить».","at":"Подписано: {time}","badT":"Не удалось прочитать ссылку","badD":"Похоже, она обрезана. Попросите скопировать ссылку и отправить её ещё раз.","startT":"Страница подписи LoupePDF","startD":"Откройте ссылку на подпись из LoupePDF, чтобы подписать здесь.","made":"О приложении LoupePDF","privacy":"Конфиденциальность","lang":"Язык","copy":"Копировать ссылку","copied":"Ссылка скопирована."},"ar":{"askT":"طُلب منك التوقيع","askL":"اقرأ المستند أولًا ثم وقّع.","doc":"المستند غير موجود في هذه الصفحة. راجع ملف PDF الذي عُرض عليك أو أُرسل إليك. لا توقّع إذا لم تره.","pad":"وقّع هنا بإصبعك","clear":"مسح","done":"إنهاء التوقيع","safe":"دون تثبيت تطبيق ودون حساب. يتحول توقيعك إلى رابط على هذا الجهاز ولا يُحفظ على خادم.","sentT":"سلّم توقيعك الآن","sentL":"ينتهي الأمر عندما يستلمه من طلبه.","near":"إذا كنتما معًا","nearD":"يلتقط من طلب التوقيع صورة لرمز QR هذا، ثم يضغط «جلب التوقيع» و«قراءة رمز QR من صورة» في LoupePDF.","qrNo":"التوقيع كثير التفاصيل ولا يمكن وضعه في رمز QR. أرسل الرابط أدناه.","far":"إذا كنتما بعيدين","farD":"أرسله ردًا في المحادثة التي وصلك فيها الطلب.","send":"إرسال التوقيع","hold":"تعذّر النسخ. اضغط مطولًا على النص أدناه وانسخه كاملًا.","again":"التوقيع من جديد","inT":"وصل التوقيع","inL":"يضيفه التطبيق إلى المستند.","inD":"انسخ هذا الرابط وافتح LoupePDF، ثم اضغط «جلب التوقيع» و«لصق».","at":"وقت التوقيع: {time}","badT":"تعذّرت قراءة الرابط","badD":"يبدو أنه مقطوع. اطلب نسخ الرابط وإرساله مرة أخرى.","startT":"صفحة التوقيع في LoupePDF","startD":"افتح رابط توقيع مُرسلًا من LoupePDF لتوقّع هنا.","made":"حول LoupePDF","privacy":"سياسة الخصوصية","lang":"اللغة","copy":"نسخ الرابط","copied":"تم نسخ الرابط."},"hi":{"askT":"आपसे हस्ताक्षर माँगे गए हैं","askL":"पहले दस्तावेज़ पढ़ें, फिर हस्ताक्षर करें।","doc":"दस्तावेज़ इस पेज पर नहीं है। जो PDF आपको दिखाई या भेजी गई है, उसे देख लें। दस्तावेज़ नहीं देखा हो तो हस्ताक्षर न करें।","pad":"यहाँ उँगली से हस्ताक्षर करें","clear":"मिटाएँ","done":"हस्ताक्षर पूरा करें","safe":"न ऐप चाहिए, न खाता। हस्ताक्षर इसी डिवाइस पर लिंक में बदलता है और सर्वर पर सहेजा नहीं जाता।","sentT":"अब अपना हस्ताक्षर सौंपें","sentL":"माँगने वाले को मिलने पर काम पूरा होगा।","near":"अगर आप साथ हैं","nearD":"माँगने वाला इस QR कोड की फ़ोटो ले, फिर LoupePDF में “हस्ताक्षर लाएँ” और “फ़ोटो से QR कोड पढ़ें” दबाए।","qrNo":"हस्ताक्षर इतना बारीक है कि QR कोड नहीं बन सकता। नीचे से लिंक भेजें।","far":"अगर आप दूर हैं","farD":"जिस चैट में माँगा गया था, उसी में जवाब के रूप में भेजें।","send":"हस्ताक्षर भेजें","hold":"कॉपी नहीं हो सका। नीचे के टेक्स्ट को दबाकर रखें और पूरा कॉपी करें।","again":"फिर से हस्ताक्षर करें","inT":"हस्ताक्षर आ गया है","inL":"ऐप से यह दस्तावेज़ में जुड़ जाएगा।","inD":"यह लिंक कॉपी करें, LoupePDF खोलें, फिर “हस्ताक्षर लाएँ” और “चिपकाएँ” दबाएँ।","at":"हस्ताक्षर का समय: {time}","badT":"लिंक पढ़ा नहीं जा सका","badD":"लगता है लिंक बीच में कट गया है। भेजने वाले से लिंक कॉपी करके दोबारा भेजने को कहें।","startT":"LoupePDF हस्ताक्षर पेज","startD":"LoupePDF से भेजा गया हस्ताक्षर लिंक खोलने पर यहाँ हस्ताक्षर कर सकते हैं।","made":"LoupePDF के बारे में","privacy":"गोपनीयता नीति","lang":"भाषा","copy":"लिंक कॉपी करें","copied":"लिंक कॉपी हो गया।"},"id":{"askT":"Tanda tangan Anda diminta","askL":"Baca dokumennya dulu, lalu tanda tangan.","doc":"Dokumennya tidak ada di halaman ini. Periksa PDF yang ditunjukkan atau dikirim kepada Anda. Jangan tanda tangan jika belum melihatnya.","pad":"Tanda tangan di sini dengan jari","clear":"Hapus","done":"Selesai","safe":"Tanpa memasang aplikasi dan tanpa akun. Tanda tangan diubah menjadi tautan di perangkat ini dan tidak disimpan di server.","sentT":"Sekarang serahkan tanda tangan","sentL":"Selesai setelah diterima oleh yang meminta.","near":"Jika Anda bersama","nearD":"Yang meminta memotret kode QR ini, lalu mengetuk “Ambil tanda tangan” dan “Baca kode QR dari foto” di LoupePDF.","qrNo":"Tanda tangan ini terlalu rinci untuk kode QR. Kirim tautan di bawah.","far":"Jika Anda berjauhan","farD":"Kirim sebagai balasan di obrolan tempat Anda diminta.","send":"Kirim tanda tangan","hold":"Tidak bisa menyalin. Tekan lama teks di bawah dan salin semuanya.","again":"Tanda tangan lagi","inT":"Tanda tangan sudah tiba","inL":"Aplikasi memasukkannya ke dokumen.","inD":"Salin tautan ini, buka LoupePDF, lalu ketuk “Ambil tanda tangan” dan “Tempel”.","at":"Ditandatangani: {time}","badT":"Tautan tidak bisa dibaca","badD":"Tampaknya terpotong. Minta pengirim menyalin tautan dan mengirimnya lagi.","startT":"Halaman tanda tangan LoupePDF","startD":"Buka tautan tanda tangan dari LoupePDF untuk tanda tangan di sini.","made":"Tentang LoupePDF","privacy":"Kebijakan privasi","lang":"Bahasa","copy":"Salin tautan","copied":"Tautan disalin."},"vi":{"askT":"Bạn được mời ký tên","askL":"Hãy đọc tài liệu trước rồi ký.","doc":"Tài liệu không có trên trang này. Hãy xem tệp PDF mà người yêu cầu đã cho xem hoặc gửi cho bạn. Đừng ký nếu bạn chưa xem.","pad":"Ký tại đây bằng ngón tay","clear":"Xóa","done":"Ký xong","safe":"Không cần cài ứng dụng hay tạo tài khoản. Chữ ký được chuyển thành liên kết ngay trên thiết bị này và không lưu trên máy chủ.","sentT":"Giờ hãy gửi lại chữ ký","sentL":"Hoàn tất khi người yêu cầu nhận được.","near":"Nếu hai người ở cạnh nhau","nearD":"Người yêu cầu chụp ảnh mã QR này, rồi nhấn “Lấy chữ ký” và “Đọc mã QR từ ảnh” trong LoupePDF.","qrNo":"Chữ ký quá chi tiết, không tạo được mã QR. Hãy gửi liên kết bên dưới.","far":"Nếu hai người ở xa nhau","farD":"Hãy gửi trả lời trong cuộc trò chuyện đã yêu cầu bạn.","send":"Gửi chữ ký","hold":"Không sao chép được. Hãy nhấn giữ đoạn chữ bên dưới và sao chép tất cả.","again":"Ký lại","inT":"Chữ ký đã đến","inL":"Ứng dụng sẽ đưa chữ ký vào tài liệu.","inD":"Sao chép liên kết này, mở LoupePDF, rồi nhấn “Lấy chữ ký” và “Dán”.","at":"Đã ký lúc: {time}","badT":"Không đọc được liên kết","badD":"Có vẻ liên kết bị cắt mất. Hãy nhờ người gửi sao chép và gửi lại.","startT":"Trang ký tên LoupePDF","startD":"Mở liên kết ký tên gửi từ LoupePDF để ký tại đây.","made":"Giới thiệu LoupePDF","privacy":"Chính sách quyền riêng tư","lang":"Ngôn ngữ","copy":"Sao chép liên kết","copied":"Đã sao chép liên kết."}};
+var NAMES = {"ko":"한국어","en":"English","ja":"日本語","zh":"简体中文","zh_TW":"繁體中文","de":"Deutsch","es":"Español","fr":"Français","pt":"Português","ru":"Русский","ar":"العربية","hi":"हिन्दी","id":"Bahasa Indonesia","vi":"Tiếng Việt"};
+var PLAY = 'https://play.google.com/store/apps/details?id=com.blessingq.loupepdf';
+var APPLE = 'https://apps.apple.com/app/id6839213913';
+var QR_MAX = 1300; // more is too fine to be read from a photo
+var $ = function (id) { return document.getElementById(id); };
+var here = location.href.split('#')[0], lang = pick(), T = WORDS[lang], again = null;
+var strokes = [], wide = 0; // what is drawn, and the width of the box it was drawn in
+
+function pick() {
+  var wish = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for (var i = 0; i < wish.length; i++) {
+    var w = String(wish[i]).toLowerCase(), two = w.split(/[-_]/)[0];
+    if (two === 'zh') return /hant|tw|hk|mo/.test(w) ? 'zh_TW' : 'zh';
+    if (two === 'in') return 'id';
+    if (WORDS[two]) return two;
+  }
+  return 'en';
+}
+// Safari breaks a Korean line between a closing quotation mark and what belongs to it.
+function write(e, text) {
+  if (lang !== 'ko' || text.indexOf('”') < 0) { e.textContent = text; return; }
+  text.split(' ').forEach(function (w, i) {
+    if (i) e.appendChild(document.createTextNode(' '));
+    if (w.indexOf('”') < 0) return e.appendChild(document.createTextNode(w));
+    var s = document.createElement('span'); s.className = 'one'; s.textContent = w; e.appendChild(s);
+  });
+}
+function el(tag, props, kids) {
+  var e = document.createElement(tag);
+  Object.keys(props || {}).forEach(function (k) {
+    if (k === 'text') write(e, props[k]);
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  });
+  (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+  return e;
+}
+function b64(bytes) {
+  return btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function unb64(s) {
+  var t = atob(s.replace(/-/g, '+').replace(/_/g, '/')), o = [];
+  for (var i = 0; i < t.length; i++) o.push(t.charCodeAt(i));
+  return o;
+}
+function check(s) { // CRC-16, to notice a link that a messenger cut short
+  var c = 0xffff;
+  for (var i = 0; i < s.length; i++) {
+    c ^= s.charCodeAt(i) << 8;
+    for (var k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xffff : (c << 1) & 0xffff;
+  }
+  return c.toString(36);
+}
+function simplify(p, e) { // Douglas-Peucker
+  if (p.length < 3) return p;
+  var a = p[0], b = p[p.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), m = 0, k = 0;
+  for (var i = 1; i < p.length - 1; i++) {
+    var d = len > 1e-6 ? Math.abs(dy * (p[i][0] - a[0]) - dx * (p[i][1] - a[1])) / len : Math.hypot(p[i][0] - a[0], p[i][1] - a[1]);
+    if (d > m) { m = d; k = i; }
+  }
+  return m < e ? [a, b] : simplify(p.slice(0, k + 1), e).slice(0, -1).concat(simplify(p.slice(k), e));
+}
+// Only what is seen in the box: a finger that leaves it ends the line at the edge.
+function clip(strokes, w, h) {
+  function same(a, b) { return Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6; }
+  function cut(a, b) { // Liang-Barsky
+    var dx = b[0] - a[0], dy = b[1] - a[1], t0 = 0, t1 = 1;
+    var sides = [[-dx, a[0]], [dx, w - a[0]], [-dy, a[1]], [dy, h - a[1]]];
+    for (var i = 0; i < 4; i++) {
+      var p = sides[i][0], q = sides[i][1];
+      if (p === 0) { if (q < 0) return null; continue; }
+      if (p < 0) t0 = Math.max(t0, q / p); else t1 = Math.min(t1, q / p);
+    }
+    return t0 > t1 ? null : [[a[0] + t0 * dx, a[1] + t0 * dy], [a[0] + t1 * dx, a[1] + t1 * dy]];
+  }
+  var res = [];
+  strokes.forEach(function (s) {
+    if (s.length === 1) { if (cut(s[0], s[0])) res.push(s); return; }
+    var part = null;
+    for (var i = 1; i < s.length; i++) {
+      var c = cut(s[i - 1], s[i]);
+      if (!c) { part = null; continue; }
+      if (part && same(part[part.length - 1], c[0])) part.push(c[1]);
+      else { part = [c[0], c[1]]; res.push(part); }
+      if (!same(c[1], s[i])) part = null;
+    }
+  });
+  return res;
+}
+// Strokes in units of 1/1000 of the widest side of the ink.
+function encode(strokes) {
+  var all = [].concat.apply([], strokes), xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; });
+  var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+  var size = Math.max(Math.max.apply(null, xs) - x0, Math.max.apply(null, ys) - y0, 1), out = [], px = 0, py = 0;
+  function put(n) { while (n > 127) { out.push((n & 127) | 128); n >>>= 7; } out.push(n); }
+  function sput(n) { put(n < 0 ? -2 * n - 1 : 2 * n); }
+  put(strokes.length);
+  strokes.forEach(function (s) {
+    var q = simplify(s, size * 0.004);
+    put(q.length);
+    q.forEach(function (p) {
+      var x = Math.round((p[0] - x0) / size * 1000), y = Math.round((p[1] - y0) / size * 1000);
+      sput(x - px); sput(y - py); px = x; py = y;
+    });
+  });
+  return b64(out);
+}
+function decode(text) {
+  var u = unb64(text), i = 0, x = 0, y = 0, res = [];
+  function get() {
+    var r = 0, s = 0, b;
+    do { if (i >= u.length || s > 21) throw new Error('short'); b = u[i++]; r |= (b & 127) << s; s += 7; } while (b > 127);
+    return r;
+  }
+  function sget() { var n = get(); return n & 1 ? -(n + 1) / 2 : n / 2; }
+  var n = get();
+  if (n < 1 || n > 200) throw new Error('count');
+  while (n--) {
+    var m = get(), s = [];
+    if (m < 1 || m > 4000) throw new Error('points');
+    while (m--) { x += sget(); y += sget(); s.push([x, y]); }
+    res.push(s);
+  }
+  return res;
+}
+function svg(tag, props) {
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  Object.keys(props).forEach(function (k) { e.setAttribute(k, props[k]); });
+  return e;
+}
+function ink(strokes, w, h) {
+  var all = [].concat.apply([], strokes), W = 1, H = 1;
+  all.forEach(function (p) { W = Math.max(W, p[0]); H = Math.max(H, p[1]); });
+  var s = svg('svg', { viewBox: '-14 -14 ' + (W + 28) + ' ' + (H + 28), width: w, height: h, role: 'img', 'aria-label': T.inT });
+  s.appendChild(svg('path', {
+    d: strokes.map(function (p) { return 'M' + p.map(function (q) { return q.join(' '); }).join('L') + (p.length === 1 ? 'l.1 0' : ''); }).join(''),
+    fill: 'none', stroke: '#14213D', 'stroke-width': 14, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+  }));
+  return s;
+}
+function qr(text) {
+  if (text.length > QR_MAX) return null;
+  try {
+    var q = qrcode(0, 'L'); q.addData(text, 'Byte'); q.make();
+    var n = q.getModuleCount(), d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+    var s = svg('svg', { viewBox: '-4 -4 ' + (n + 8) + ' ' + (n + 8), 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': 'QR' });
+    s.appendChild(svg('path', { d: d, fill: '#000' }));
+    return el('div', { class: 'qr' }, [s]);
+  } catch (e) { return null; }
+}
+function say(t, no) { var s = document.querySelector('[role=status]'); if (s) { s.textContent = t; s.className = no ? 'no' : ''; } }
+function byHand(text) { // when the browser lets nobody copy
+  say(T.hold, true);
+  if (!document.querySelector('textarea')) {
+    var a = el('textarea', { readonly: '', dir: 'ltr', 'aria-label': T.copy }); a.value = text;
+    document.querySelector('[role=status]').after(a);
+  }
+}
+function copy(text) {
+  function old() {
+    var a = el('textarea', { readonly: '', style: 'position:fixed;top:0;opacity:0' }); a.value = text;
+    document.body.appendChild(a); a.select(); a.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* shown below */ }
+    a.remove(); return ok;
+  }
+  function done(ok) { if (ok) say(T.copied); else byHand(text); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(old()); });
+  else done(old());
+}
+function send(text) {
+  if (!navigator.share) return copy(text);
+  navigator.share({ url: text }).catch(function (e) { if (e.name !== 'AbortError') copy(text); });
+}
+// The answer made in this tab, so that loading the page again does not lose it.
+function mine(link) {
+  try {
+    if (link === undefined) return sessionStorage.getItem('answer');
+    if (link) sessionStorage.setItem('answer', link); else sessionStorage.removeItem('answer');
+  } catch (e) { /* private mode */ }
+  return null;
+}
+function foot() {
+  var u = navigator.userAgent, a = /Android/i.test(u), i = /iPhone|iPad|iPod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+  function out(text, to) { return el('a', { text: text, href: to, target: '_blank', rel: 'noopener' }); }
+  return el('footer', {}, (a ? [out(T.made, PLAY)] : i ? [out(T.made, APPLE)] : [out('Google Play', PLAY), out('App Store', APPLE)]).concat([out(T.privacy, '../privacy.html')]));
+}
+function page(title, lead, kids) {
+  document.documentElement.lang = lang.replace('_', '-');
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = title;
+  $('title').textContent = title; $('lead').textContent = lead;
+  var a = $('app'); a.textContent = ''; kids.concat([foot()]).forEach(function (k) { if (k) a.appendChild(k); });
+}
+function go(view) { again = view; view(); scrollTo(0, 0); $('title').focus({ preventScroll: true }); }
+function status() { return el('p', { role: 'status' }); }
+function note(text) { return el('p', { class: 'note', text: text }); }
+
+function start() { page(T.startT, T.startD, []); }
+function bad() { page(T.badT, T.badD, []); }
+
+function sign(id) {
+  var cur = null, canvas = el('canvas', { role: 'img', 'aria-label': T.pad }), hint = el('em', { text: T.pad });
+  var ready = el('button', { text: T.done, disabled: '', onclick: finish });
+  function draw() {
+    var r = canvas.getBoundingClientRect(), k = devicePixelRatio || 1;
+    if (!r.width) return;
+    if (strokes.length && r.width < wide) { // the phone was turned: keep all of the ink in the box
+      strokes.forEach(function (s) { s.forEach(function (p) { p[0] *= r.width / wide; p[1] *= r.width / wide; }); });
+      wide = r.width;
+    }
+    if (!strokes.length) wide = r.width;
+    if (canvas.width !== Math.round(r.width * k)) { canvas.width = Math.round(r.width * k); canvas.height = Math.round(r.height * k); }
+    var c = canvas.getContext('2d');
+    c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, r.width, r.height);
+    c.lineWidth = 3.4; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#14213D';
+    strokes.forEach(function (s) {
+      c.beginPath(); c.moveTo(s[0][0], s[0][1]);
+      if (s.length === 1) c.lineTo(s[0][0] + 0.1, s[0][1]);
+      for (var i = 1; i < s.length; i++) c.lineTo(s[i][0], s[i][1]);
+      c.stroke();
+    });
+    hint.style.display = strokes.length ? 'none' : '';
+    ready.disabled = !strokes.length;
+  }
+  function at(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  canvas.addEventListener('pointerdown', function (e) {
+    if (cur || e.button > 0) return;
+    e.preventDefault(); cur = { id: e.pointerId, s: [at(e)] }; strokes.push(cur.s);
+    wide = Math.max(wide, canvas.getBoundingClientRect().width);
+    try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* not needed */ }
+    draw();
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!cur || e.pointerId !== cur.id) return;
+    var more = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    (more.length ? more : [e]).forEach(function (m) { cur.s.push(at(m)); }); draw();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function (e) { if (cur && e.pointerId === cur.id) cur = null; }); });
+  onresize = draw;
+  function finish() {
+    var box = canvas.getBoundingClientRect(), seen = clip(strokes, box.width, box.height);
+    if (!seen.length) return;
+    var body = encode(seen), head = '1.' + id + '.' + Math.floor(Date.now() / 1000).toString(36);
+    var part = '#s=' + head + '.' + check(head + '.' + body) + '.' + body;
+    // From now on the address is the answer: the browser's own "share" sends the right link too.
+    mine(part); try { history.replaceState(null, '', part); } catch (e) { /* the buttons still work */ }
+    go(function () { give(here + part, id); });
+  }
+  page(T.askT, T.askL, [
+    el('p', { class: 'tell', text: T.doc }),
+    el('div', { class: 'pad' }, [el('i', {}), hint, canvas]),
+    el('div', { class: 'row' }, [el('button', { class: 't', text: T.clear, onclick: function () { strokes = []; cur = null; draw(); } })]),
+    ready, el('p', { class: 'note', style: 'margin-top:14px', text: T.safe })
+  ]);
+  draw();
+}
+
+function give(link, id) {
+  var code = qr(link);
+  onresize = null;
+  page(T.sentT, T.sentL, [
+    el('h2', { style: 'margin-top:4px', text: T.far }), note(T.farD),
+    el('button', { text: T.send, onclick: function () { send(link); } }),
+    navigator.share ? el('button', { class: 'q', text: T.copy, onclick: function () { copy(link); } }) : null, status(),
+    el('h2', { text: T.near }), note(code ? T.nearD : T.qrNo), code,
+    el('div', { class: 'row', style: 'justify-content:center;margin-top:14px' }, [el('button', { class: 't', text: T.again, onclick: function () {
+      mine(''); strokes = []; try { history.replaceState(null, '', '#q=1.' + id); } catch (e) { /* the address stays */ }
+      go(function () { sign(id); });
+    } })])
+  ]);
+}
+
+function received(time, drawn) {
+  onresize = null;
+  page(T.inT, T.inL, [
+    el('div', { class: 'ink' }, [ink(drawn, 240, 110)]),
+    note(T.at.replace('{time}', new Date(parseInt(time, 36) * 1000).toLocaleString(lang.replace('_', '-'), { dateStyle: 'medium', timeStyle: 'short' }))),
+    el('p', { style: 'margin:22px 4px 0', text: T.inD }),
+    el('button', { text: T.copy, onclick: function () { copy(location.href); } }), status()
+  ]);
+}
+
+function route() {
+  var h = location.hash.replace(/%3D/i, '='), m, drawn;
+  strokes = [];
+  if ((m = /^#q=1\.([a-z0-9]{1,12})$/.exec(h))) return go(function () { sign(m[1]); });
+  if ((m = /^#s=1\.([a-z0-9]{1,12})\.([a-z0-9]{1,9})\.([a-z0-9]{1,5})\.([A-Za-z0-9_-]{1,20000})$/.exec(h))) {
+    try {
+      if (check('1.' + m[1] + '.' + m[2] + '.' + m[4]) !== m[3]) throw new Error('check');
+      drawn = decode(m[4]);
+    } catch (e) { return go(bad); }
+    if (mine() === h) return go(function () { give(here + h, m[1]); });
+    return go(function () { received(m[2], drawn); });
+  }
+  go(/^#[qs]\b/.test(h) ? bad : start);
+}
+Object.keys(NAMES).forEach(function (k) { $('lang').appendChild(el('option', { value: k, text: NAMES[k] })); });
+$('lang').value = lang; $('lang').setAttribute('aria-label', T.lang);
+$('lang').onchange = function () { lang = this.value; T = WORDS[lang]; this.setAttribute('aria-label', T.lang); again(); };
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
