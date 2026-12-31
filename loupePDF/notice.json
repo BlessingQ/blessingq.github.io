@@ -1,1 +1,44 @@
-{"v":1,"items":[]}
+{
+ "v": 1,
+ "items": [
+  {
+   "id": "2026-12-31-many-signers",
+   "from": "2026-12-31T00:00:00Z",
+   "until": "2027-03-31T00:00:00Z",
+   "min": 33,
+   "art": "many",
+   "title": {
+    "ko": "1.6.0: 여러 명에게 한꺼번에 서명 받기",
+    "en": "1.6.0: Get many signatures at once",
+    "ja": "1.6.0：大勢から一度に署名をもらう",
+    "zh": "1.6.0：一次收集多人签名",
+    "zh_TW": "1.6.0：一次收集多人簽名",
+    "de": "1.6.0: Viele Unterschriften auf einmal",
+    "es": "1.6.0: muchas firmas a la vez",
+    "fr": "1.6.0 : plusieurs signatures à la fois",
+    "pt": "1.6.0: várias assinaturas de uma vez",
+    "ru": "1.6.0: много подписей сразу",
+    "ar": "1.6.0: توقيعات كثيرة دفعة واحدة",
+    "hi": "1.6.0: एक साथ कई लोगों के हस्ताक्षर",
+    "id": "1.6.0: banyak tanda tangan sekaligus",
+    "vi": "1.6.0: lấy chữ ký của nhiều người cùng lúc"
+   },
+   "text": {
+    "ko": "QR 하나를 보여 주거나 단체방에 링크를 올리면, 각자 자기 폰에서 이름을 적고 서명합니다. 서명은 서명부 한 장에 모이고 PDF로 저장할 수 있습니다. 상대방은 앱을 설치하지 않아도 됩니다.\n\n홈의 “서명 받기”에서 “여러 명에게 한꺼번에 받기”를 누르세요.",
+    "en": "Show one QR code or post a link in a group chat. Everyone writes their name and signs on their own phone, without installing the app. The signatures come together on one sheet that you can save as a PDF.\n\nOn Home, open “Get signatures” and tap “Get many signatures at once”.",
+    "ja": "QRコードを1つ見せるか、グループチャットにリンクを送ると、それぞれが自分のスマホで名前を書いて署名します。相手はアプリを入れなくてもかまいません。署名は1枚の署名簿にまとまり、PDFで保存できます。\n\nホームの「署名をもらう」から「大勢から一度に署名をもらう」を選んでください。",
+    "zh": "出示一个二维码，或把链接发到群聊，每个人就能在自己的手机上写下姓名并签名，无需安装应用。所有签名会汇总到一张签到表，可保存为 PDF。\n\n在首页打开“获取签名”，然后点按“一次收集多人签名”。",
+    "zh_TW": "出示一個 QR 碼，或把連結傳到群組聊天，每個人就能在自己的手機上寫下姓名並簽名，不必安裝 App。所有簽名會彙整到一張簽到表，可儲存為 PDF。\n\n在首頁開啟「取得簽名」，然後點一下「一次收集多人簽名」。",
+    "de": "Zeigen Sie einen QR-Code oder senden Sie einen Link in den Gruppenchat. Alle schreiben ihren Namen und unterschreiben auf dem eigenen Handy, ohne die App zu installieren. Die Unterschriften kommen auf einer Liste zusammen, die Sie als PDF speichern können.\n\nÖffnen Sie auf der Startseite „Unterschriften einholen“ und tippen Sie auf „Viele Unterschriften auf einmal“.",
+    "es": "Muestra un código QR o envía un enlace al chat de grupo. Cada persona escribe su nombre y firma en su propio teléfono, sin instalar la app. Las firmas se reúnen en una sola hoja que puedes guardar como PDF.\n\nEn Inicio, abre «Recoger firmas» y toca «Recibir muchas firmas a la vez».",
+    "fr": "Montrez un QR code ou envoyez un lien dans la discussion de groupe. Chacun écrit son nom et signe sur son téléphone, sans installer l’app. Les signatures sont réunies sur une seule feuille, à enregistrer en PDF.\n\nSur l’accueil, ouvrez « Faire signer » et touchez « Recueillir plusieurs signatures à la fois ».",
+    "pt": "Mostre um QR Code ou envie um link no grupo. Cada pessoa escreve o nome e assina no próprio celular, sem instalar o app. As assinaturas ficam reunidas em uma única lista, que você pode salvar em PDF.\n\nNo início, abra “Recolher assinaturas” e toque em “Receber várias assinaturas de uma vez”.",
+    "ru": "Покажите один QR-код или отправьте ссылку в групповой чат. Каждый напишет своё имя и подпишется на своём телефоне, не устанавливая приложение. Подписи соберутся на одном листе, который можно сохранить в PDF.\n\nНа главном экране откройте «Получить подписи» и нажмите «Собрать много подписей сразу».",
+    "ar": "اعرض رمز QR واحدًا أو أرسل رابطًا في محادثة جماعية، فيكتب كل شخص اسمه ويوقّع على هاتفه دون تثبيت التطبيق. تجتمع التوقيعات في كشف واحد يمكنك حفظه بصيغة PDF.\n\nمن الشاشة الرئيسية افتح «جمع التوقيعات» ثم اضغط «الحصول على توقيعات كثيرة دفعة واحدة».",
+    "hi": "एक QR कोड दिखाएँ या ग्रुप चैट में लिंक भेजें। हर व्यक्ति अपने फ़ोन पर नाम लिखकर हस्ताक्षर करता है, ऐप इंस्टॉल किए बिना। सभी हस्ताक्षर एक ही सूची में आते हैं, जिसे आप PDF में सहेज सकते हैं।\n\nहोम पर “हस्ताक्षर लें” खोलें और “एक साथ कई लोगों के हस्ताक्षर लें” पर टैप करें।",
+    "id": "Tunjukkan satu kode QR atau kirim tautan ke obrolan grup. Setiap orang menulis nama dan menandatangani di ponselnya sendiri, tanpa memasang aplikasi. Semua tanda tangan terkumpul dalam satu daftar yang bisa disimpan sebagai PDF.\n\nDi Beranda, buka “Minta tanda tangan” lalu ketuk “Minta banyak tanda tangan sekaligus”.",
+    "vi": "Đưa một mã QR hoặc gửi liên kết vào nhóm chat. Mỗi người viết tên và ký trên điện thoại của mình, không cần cài ứng dụng. Các chữ ký được gom vào một danh sách mà bạn có thể lưu thành PDF.\n\nỞ Trang chủ, mở “Lấy chữ ký” rồi chạm vào “Lấy chữ ký của nhiều người cùng lúc”."
+   }
+  }
+ ]
+}
