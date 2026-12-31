@@ -94,7 +94,7 @@
       aboutCard3Title: '모바일 · 데스크톱 앱',
       aboutCard3List: [
         'YModem·ST-LINK·AVR 펌웨어 쓰기와 Modbus RTU 도구 Google Play 출시',
-        '100% 온디바이스 PDF 편집·전자서명·마스킹 모바일 앱 개발',
+        '기기 안에서 처리하는 PDF 편집·전자서명과 암호화 원격 서명 모바일 앱 개발',
         '연차 계산·같이 쉬는 날 공유 앱 연차메이트 Google Play·App Store 출시',
         'Windows · macOS · Linux 지원 PyQt6 데스크톱 유틸리티',
         'C/C++ 소스 UTF-8 변환 및 프레임 뷰어 유틸리티 배포'
@@ -125,7 +125,7 @@
 
       proj2Kicker: 'Google Play · App Store · 모바일 PDF 앱',
       proj2Title: '루페PDF (LoupePDF)',
-      proj2Desc: '모든 PDF·이미지 작업을 외부 서버 전송 없이 100% 기기 안에서 처리하는 올인원 문서·보안 도구입니다. 좁은 계약서 서명 칸도 2.5배 돋보기로 정확히 맞추고, 신분증 사본은 워터마크와 마스킹으로 안전하게 제출합니다. 오프라인(비행기 모드)에서도 작동합니다.',
+      proj2Desc: 'PDF 편집·변환·서명을 기기 안에서 처리하는 올인원 문서 도구입니다. 상대방은 앱 설치 없이 QR이나 링크로 서명하고, 그 서명은 암호화되어 서버가 읽을 수 없습니다. 좁은 서명 칸도 2.5배 돋보기로 정확히 맞추고, 신분증 사본은 워터마크와 마스킹으로 안전하게 제출합니다.',
       proj2Points: [
         ['2.5배 돋보기 정밀 서명', '손가락 위 돋보기와 십자선으로 위치를 잡고, 문서를 40% 비춰 보는 가로 전체화면 서명 패드에 사인'],
         ['도장 · 서명 생성기', '한국 인감·막도장, 일본 마루인, 중화권 인장, 영문 서명을 4종 서체로 만들고 종이 배경 제거'],
@@ -263,7 +263,7 @@
       aboutCard3Title: 'Mobile & Desktop',
       aboutCard3List: [
         'Published a YModem, ST-LINK & AVR firmware and Modbus RTU tool on Google Play',
-        '100% on-device PDF signing, redaction & security mobile app',
+        'Mobile app for on-device PDF editing and signing, with encrypted remote signatures',
         'Published DayOff Mate, an annual leave calculator with shared days off, on Google Play and the App Store',
         'Cross-platform PyQt6 GUI utilities for Windows, macOS & Linux',
         'Legacy C/C++ UTF-8 encoding converter & desktop viewer releases'
@@ -294,7 +294,7 @@
 
       proj2Kicker: 'Google Play · App Store · Mobile PDF App',
       proj2Title: 'LoupePDF',
-      proj2Desc: 'A 100% on-device PDF and image security toolkit. Every document you open, sign, merge, encrypt or watermark stays on your phone and is never uploaded to a server. A 2.5x loupe lands signatures on tight contract lines, and watermarks and redaction keep ID copies safe. Works offline.',
+      proj2Desc: 'An all-in-one document tool that edits, converts and signs PDFs on your device. Others sign from a QR code or link without installing the app, and their signatures are encrypted so the server cannot read them. A 2.5x loupe lands signatures on tight lines, and watermarks and redaction keep ID copies safe.',
       proj2Points: [
         ['2.5x loupe signing', 'A loupe with crosshairs above your finger, then a full-screen landscape signing pad with the document showing through at 40%'],
         ['Stamp & seal generator', 'Korean, Japanese and Chinese seals and cursive signatures in 4 typefaces, plus paper background removal'],
